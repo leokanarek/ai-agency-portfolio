@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand hybrydowy — podgląd systemu Nexora Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0A0B0D;--surface:#111316;--surface-2:#171A1E;--surface-3:#1F2328;
+--border:rgba(255,255,255,.08);--border-strong:#262A30;
+--text-primary:#F4F6F6;--text-secondary:#C6CED8;--text-muted:#8B939E;--text-subtle:#5F6670;
+--accent:#3BE8B0;--accent-hover:#6FF0C6;--accent-tint:#0D2A22;--on-accent:#04130D;
+--danger:#FF6B6B;--danger-tint:#2A1416;--warning:#F5C451;--info:#6AA8FF;
+--ease:cubic-bezier(.25,.46,.45,.94);
+--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text-primary);font-family:var(--sans);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:64px 0;border-top:1px solid var(--border);scroll-margin-top:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.h2{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.015em;max-width:760px}
+.h2 span{color:var(--text-muted)}
+.lead{font-size:17px;line-height:28px;color:var(--text-secondary);max-width:640px;margin-top:16px}
+.spec{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--text-muted);margin-top:12px;white-space:pre-wrap}
+.grid{display:grid;gap:16px;margin-top:32px}
+.g2,.g3,.g4,.g6{grid-template-columns:1fr}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-size:15px;font-weight:500;transition:background-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--accent);color:var(--on-accent);font-weight:600}
+.btn-p:hover{background:var(--accent-hover)}
+.btn-s{background:rgba(255,255,255,.05);color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--border),inset 0 1px 0 rgba(255,255,255,.04)}
+.btn-s:hover{background:rgba(255,255,255,.08)}
+.btn-g{height:36px;padding:0 12px;font-size:14px;color:var(--text-muted)}
+.btn-g:hover{color:var(--text-primary);background:rgba(255,255,255,.05)}
+.btn-sm{height:36px;padding:0 14px;font-size:14px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:12px;font-weight:500;line-height:16px;white-space:nowrap}
+.b-n{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--border);color:var(--text-secondary)}
+.b-a{background:var(--accent-tint);color:var(--accent)}
+.b-w{background:rgba(245,196,81,.12);color:var(--warning)}
+.b-d{background:var(--danger-tint);color:var(--danger)}
+.b-m{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .2s var(--ease)}
+@media (hover:hover){.card.hov:hover{background:var(--surface-2);border-color:var(--border-strong);transform:translateY(-2px)}}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--surface-3);border:1px solid var(--border);display:grid;place-items:center;color:var(--text-secondary);flex-shrink:0}
+.ic.on{color:var(--accent)}
+.card h3{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.012em}
+.card p{color:var(--text-secondary);font-size:15px;line-height:24px}
+.list{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:22px;color:var(--text-secondary)}
+.list li{display:flex;gap:10px}
+.list li::before{content:"";flex-shrink:0;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--accent-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%233BE8B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.list.x li::before{background:var(--danger-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 5.5l5 5M10.5 5.5l-5 5' fill='none' stroke='%23FF6B6B' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(10,11,13,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav .links{display:none;gap:2px}
+.nav .right{display:flex;align-items:center;gap:8px}
+.lang{font-family:var(--mono);font-size:12px;color:var(--text-muted);display:none;gap:6px}
+.lang b{color:var(--text-primary);font-weight:500}
+.burger{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--text-secondary)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.hero{padding:56px 0 64px}
+.h1{font-size:34px;line-height:38px;font-weight:600;letter-spacing:-.02em;max-width:820px}
+.h1 em{font-style:normal;color:var(--accent)}
+.ctas{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.ctas .btn{width:100%}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-muted);letter-spacing:.04em}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--text-subtle)}
+.poster{margin-top:40px;border-radius:20px;border:1px solid var(--border);background:var(--surface);background-image:radial-gradient(400px at 0 0,rgba(59,232,176,.06),transparent);overflow:hidden}
+.poster svg{display:block;width:100%;height:auto}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.sw .c{height:72px}
+.sw .m{padding:10px 12px}
+.sw b{display:block;font-size:13px;font-weight:500;line-height:18px}
+.sw span{display:block;font-family:var(--mono);font-size:11px;line-height:16px;color:var(--text-muted)}
+.trow{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;border-bottom:1px solid var(--border)}
+.trow .meta{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--text-muted)}
+.fx{min-height:120px;border-radius:16px;padding:16px;display:flex;align-items:flex-end;font-size:13px;line-height:18px;color:var(--text-secondary)}
+.diag{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:100%;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .2s var(--ease)}
+@media (hover:hover){.diag:hover{background:var(--surface-2);border-color:var(--border-strong)}}
+.diag[aria-checked=true]{border-color:var(--accent);background:var(--surface-2);background-image:radial-gradient(400px at 0 0,rgba(59,232,176,.07),transparent)}
+.diag .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chk{width:22px;height:22px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-2);display:grid;place-items:center;flex-shrink:0;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.chk svg{opacity:0;transform:scale(.6);transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.diag[aria-checked=true] .chk{background:var(--accent);border-color:var(--accent)}
+.diag[aria-checked=true] .chk svg{opacity:1;transform:scale(1)}
+.diag q{font-size:17px;line-height:25px;font-weight:500;letter-spacing:-.01em;color:var(--text-primary);quotes:"„" "”"}
+.diag .ans{border-top:1px solid var(--border);padding-top:14px;margin-top:auto}
+.diag .ans small{display:block;font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.diag .ans span{font-size:14px;line-height:22px;color:var(--text-secondary)}
+.result{margin-top:16px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.result .num{font-family:var(--mono);font-size:32px;line-height:32px;font-weight:500;color:var(--accent);letter-spacing:-.03em}
+.result p{color:var(--text-secondary);font-size:15px;line-height:24px}
+.result p b{color:var(--text-primary);font-weight:600}
+.ba{position:relative;border-radius:20px;border:1px solid var(--border);overflow:hidden;background:var(--surface);--p:50}
+.ba .layer{padding:24px;min-height:360px;display:flex;flex-direction:column;gap:16px}
+.ba .after{background:var(--surface);background-image:radial-gradient(70% 90% at 100% 100%,rgba(59,232,176,.10),transparent 70%)}
+.ba .clip{position:absolute;inset:0;overflow:hidden;transform:translateX(calc((var(--p) - 100) * 1%));will-change:transform}
+.ba .before{position:absolute;inset:0;transform:translateX(calc((100 - var(--p)) * 1%));background:#141113;background-image:radial-gradient(70% 90% at 0 0,rgba(255,107,107,.12),transparent 70%);will-change:transform}
+.ba .handle{position:absolute;inset:0;pointer-events:none;transform:translateX(calc(var(--p) * 1%));will-change:transform}
+.ba .handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--text-primary);opacity:.9}
+.ba .handle i{position:absolute;top:50%;left:-18px;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--text-primary);color:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(10,11,13,.6)}
+.ba .metric{font-family:var(--mono);font-size:36px;line-height:36px;font-weight:500;letter-spacing:-.03em}
+.ba .before .metric{color:var(--danger)}
+.ba .after .metric{color:var(--accent)}
+.ba .lab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.ba .after .inner{margin-left:auto;text-align:right;align-items:flex-end;display:flex;flex-direction:column;gap:16px;max-width:52%}
+.ba .before .inner{display:flex;flex-direction:column;gap:16px;max-width:52%}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:16px}
+.range label{font-size:14px;color:var(--text-muted);white-space:nowrap}
+.range input{flex:1 1 160px;min-width:0;accent-color:var(--accent);height:44px;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
+.tab{height:32px;padding:0 14px;border-radius:9999px;font-size:13px;font-weight:500;color:var(--text-muted);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.tab[aria-selected=true]{background:var(--surface-3);color:var(--text-primary);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.dual{display:grid;grid-template-columns:1fr;border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:32px}
+.dual>div{padding:28px;display:flex;flex-direction:column;gap:12px}
+.dual>div+div{border-top:1px solid var(--border)}
+.dual .join{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:var(--surface);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stat b{display:block;font-family:var(--mono);font-size:40px;line-height:40px;font-weight:500;letter-spacing:-.03em;color:var(--accent)}
+.stat span{display:block;margin-top:10px;font-size:15px;line-height:22px;color:var(--text-muted)}
+.mock{border-radius:20px;border:1px solid var(--border);background:var(--surface);overflow:hidden;margin-top:32px}
+.mock .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);overflow:hidden}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:9999px;font-size:12px;font-weight:500;color:#959597;background:#1B1C1D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.137);white-space:nowrap}
+.chip.on{background:#2D2D2F;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.23)}
+.mock .body{display:grid;grid-template-columns:1fr;gap:0}
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:18px 16px;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:0}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--text-subtle);padding-top:2px}
+.step h4{font-size:15px;line-height:22px;font-weight:600}
+.step p{font-size:14px;line-height:21px;color:var(--text-muted);margin-top:2px}
+.step .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.code{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--accent);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:2px 6px}
+.side{border-top:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.bubble{font-size:14px;line-height:22px;color:var(--text-secondary);background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;max-width:380px}
+.bubble.me{align-self:flex-end;background:var(--accent-tint);color:var(--text-primary)}
+.log{font-family:var(--mono);font-size:12px;line-height:20px;color:var(--text-muted)}
+.log b{color:var(--accent);font-weight:500}
+.form{display:grid;gap:18px;max-width:560px;margin-top:32px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:14px;font-weight:500;color:var(--text-secondary)}
+.inp{width:100%;height:48px;padding:0 16px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text-primary);font:16px/24px var(--sans);transition:border-color .15s var(--ease)}
+.inp:hover{border-color:#323840}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,232,176,.25)}
+textarea.inp{height:120px;padding:12px 16px;resize:vertical}
+.inp::placeholder{color:var(--text-muted)}
+.err{font-size:13px;line-height:18px;color:var(--danger)}
+.inp.bad{border-color:var(--danger)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:21px;color:var(--text-secondary)}
+.consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent);flex-shrink:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-strong);text-align:left;font-size:14px;line-height:20px;font-weight:500;min-height:44px}
+.tile[aria-checked=true]{border-color:var(--accent);background:var(--accent-tint)}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.progress i{height:4px;border-radius:9999px;background:var(--surface-3);overflow:hidden;position:relative}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.progress i.done::after{transform:scaleX(1)}
+.lg{height:140px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--border)}
+.ban{position:relative;border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:18px 18px 18px 52px;background:rgba(255,107,107,.05)}
+.ban svg{position:absolute;left:16px;top:18px}
+.ban b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.ban p{font-size:14px;line-height:21px;color:var(--text-muted)}
+.foot{padding:40px 0 64px;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted)}
+@media (min-width:640px){
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctas{flex-direction:row}.ctas .btn{width:auto}
+.result{flex-direction:row;align-items:center;justify-content:space-between}
+.tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1024px){
+.wrap{padding:0 40px}
+.sec{padding:128px 0}
+.hero{padding:112px 0 96px}
+.h1{font-size:56px;line-height:60px}
+.h2{font-size:36px;line-height:44px}
+.lead{font-size:19px;line-height:30px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.card{padding:32px}
+.card h3{font-size:24px;line-height:32px}
+.nav .in{height:72px}.nav .links{display:flex}.lang{display:flex}.burger{display:none}
+.trow{grid-template-columns:240px 1fr;gap:24px;align-items:baseline}
+.dual{grid-template-columns:1fr auto 1fr}
+.dual>div+div{border-top:0}
+.dual .join{writing-mode:vertical-rl;padding:20px 12px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.stat b{font-size:56px;line-height:56px}
+.mock .body{grid-template-columns:1.4fr 1fr}
+.side{border-top:0;border-left:1px solid var(--border)}
+.ba .layer{padding:40px;min-height:320px}
+.ba .metric{font-size:56px;line-height:56px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+<div class="wrap in">
+<a class="logo" href="#top" aria-label="Strona główna — Nexora Studio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#111316" stroke="rgba(255,255,255,.16)"/><circle cx="9" cy="13" r="3" fill="#3BE8B0"/><path d="M13 8h6M13 13h6M13 18h4" stroke="#F4F6F6" stroke-width="1.8" stroke-linecap="round"/></svg>Nexora Studio</a>
+<nav class="links" aria-label="Główna nawigacja"><a class="btn btn-g" href="#uslugi">Usługi</a><a class="btn btn-g" href="#przed-po">Realizacje</a><a class="btn btn-g" href="#proces">Proces</a><a class="btn btn-g" href="#wycena">Wycena</a></nav>
+<div class="right"><span class="lang" aria-label="Język"><b>PL</b>/<span>EN</span></span><a class="btn btn-p btn-sm" href="#wycena">Wyceń projekt</a><button class="burger" aria-label="Otwórz menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+</div>
+</header>
+
+<main id="top">
+<section class="wrap hero" aria-labelledby="hero-h">
+<p class="eyebrow">01 · Hero — Poster-First</p>
+<h1 class="h1" id="hero-h">Strony, aplikacje i automatyzacje AI, <em>które oszczędzają czas</em> Twojej firmy.</h1>
+<p class="lead">Jeden zespół od strategii do wdrożenia: serwis www, aplikacja mobilna i agent AI połączone w jeden system. [DO UZUPEŁNIENIA: mierzalna obietnica]</p>
+<div class="ctas"><a class="btn btn-p" href="#wycena">Uruchom kalkulator wyceny</a><a class="btn btn-s" href="#przed-po">Zobacz realizacje</a></div>
+<div class="trust" aria-label="Technologie"><span>Next.js</span><span>Supabase</span><span>React Native / PWA</span><span>Claude API</span><span>n8n · Make</span></div>
+<div class="poster" aria-hidden="true">
+<svg viewBox="0 0 1120 360" fill="none">
+<g stroke="rgba(255,255,255,.08)"><path d="M0 72h1120M0 144h1120M0 216h1120M0 288h1120"/><path d="M160 0v360M320 0v360M480 0v360M640 0v360M800 0v360M960 0v360"/></g>
+<rect x="80" y="96" width="260" height="168" rx="16" fill="#171A1E" stroke="rgba(255,255,255,.12)"/><rect x="100" y="116" width="120" height="10" rx="5" fill="#262A30"/><rect x="100" y="140" width="200" height="8" rx="4" fill="#1F2328"/><rect x="100" y="158" width="170" height="8" rx="4" fill="#1F2328"/><rect x="100" y="216" width="96" height="28" rx="14" fill="#3BE8B0"/>
+<text x="100" y="92" fill="#8B939E" font-family="Geist Mono,monospace" font-size="12" letter-spacing="1">WEB</text>
+<rect x="470" y="76" width="130" height="220" rx="22" fill="#171A1E" stroke="rgba(255,255,255,.12)"/><rect x="510" y="88" width="50" height="6" rx="3" fill="#262A30"/><rect x="486" y="112" width="98" height="56" rx="10" fill="#1F2328"/><rect x="486" y="178" width="98" height="10" rx="5" fill="#1F2328"/><rect x="486" y="196" width="70" height="10" rx="5" fill="#1F2328"/><rect x="486" y="256" width="98" height="26" rx="13" fill="#0D2A22" stroke="#3BE8B0"/>
+<text x="470" y="66" fill="#8B939E" font-family="Geist Mono,monospace" font-size="12" letter-spacing="1">MOBILE</text>
+<rect x="760" y="96" width="280" height="168" rx="16" fill="#171A1E" stroke="rgba(255,255,255,.12)"/><circle cx="800" cy="136" r="14" fill="#0D2A22" stroke="#3BE8B0"/><path d="M794 136l4 4 8-8" stroke="#3BE8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="826" y="128" width="150" height="8" rx="4" fill="#262A30"/><rect x="826" y="142" width="110" height="6" rx="3" fill="#1F2328"/><circle cx="800" cy="186" r="14" fill="#1F2328"/><rect x="826" y="178" width="170" height="8" rx="4" fill="#262A30"/><rect x="826" y="192" width="90" height="6" rx="3" fill="#1F2328"/><rect x="780" y="226" width="120" height="22" rx="6" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.08)"/><text x="790" y="241" fill="#3BE8B0" font-family="Geist Mono,monospace" font-size="11">lead.qualify()</text>
+<text x="760" y="92" fill="#8B939E" font-family="Geist Mono,monospace" font-size="12" letter-spacing="1">AI AGENT</text>
+<path d="M340 180 C400 180 410 186 470 186" stroke="#3BE8B0" stroke-width="1.5" stroke-dasharray="4 6"/><path d="M600 186 C680 186 690 180 760 180" stroke="#3BE8B0" stroke-width="1.5" stroke-dasharray="4 6"/>
+<circle cx="340" cy="180" r="4" fill="#3BE8B0"/><circle cx="470" cy="186" r="4" fill="#3BE8B0"/><circle cx="600" cy="186" r="4" fill="#3BE8B0"/><circle cx="760" cy="180" r="4" fill="#3BE8B0"/>
+</svg>
+</div>
+<p class="spec">Poster: inline SVG (docelowo next/image priority, &lt; 120 KB). Bez wideo, canvasu i WebGL.</p>
+</section>
+
+<section class="sec" aria-labelledby="pal-h"><div class="wrap">
+<p class="eyebrow">02 · Paleta — baza Linear, akcent własny</p>
+<h2 class="h2" id="pal-h">Kolory i role. <span>Akcent zajmuje do 5% ekranu.</span></h2>
+<div class="grid g6">
+<div class="sw"><div class="c" style="background:#0A0B0D"></div><div class="m"><b>--bg</b><span>#0A0B0D</span><span>rgb(10, 11, 13)</span></div></div>
+<div class="sw"><div class="c" style="background:#111316"></div><div class="m"><b>--surface</b><span>#111316</span><span>rgb(17, 19, 22)</span></div></div>
+<div class="sw"><div class="c" style="background:#171A1E"></div><div class="m"><b>--surface-2</b><span>#171A1E</span><span>rgb(23, 26, 30)</span></div></div>
+<div class="sw"><div class="c" style="background:#1F2328"></div><div class="m"><b>--surface-3</b><span>#1F2328</span><span>rgb(31, 35, 40)</span></div></div>
+<div class="sw"><div class="c" style="background:#262A30"></div><div class="m"><b>--border-strong</b><span>#262A30</span><span>rgb(38, 42, 48)</span></div></div>
+<div class="sw"><div class="c" style="background:rgba(255,255,255,.08)"></div><div class="m"><b>--border</b><span>rgba(255,255,255,.08)</span><span>hairline</span></div></div>
+<div class="sw"><div class="c" style="background:#F4F6F6"></div><div class="m"><b>--text-primary</b><span>#F4F6F6</span><span>18.2:1</span></div></div>
+<div class="sw"><div class="c" style="background:#C6CED8"></div><div class="m"><b>--text-secondary</b><span>#C6CED8</span><span>12.4:1</span></div></div>
+<div class="sw"><div class="c" style="background:#8B939E"></div><div class="m"><b>--text-muted</b><span>#8B939E</span><span>6.3:1</span></div></div>
+<div class="sw"><div class="c" style="background:#5F6670"></div><div class="m"><b>--text-subtle</b><span>#5F6670</span><span>3.4:1 · tylko dekor</span></div></div>
+<div class="sw"><div class="c" style="background:#3BE8B0"></div><div class="m"><b>--accent</b><span>#3BE8B0</span><span>12.5:1 · CTA, PO</span></div></div>
+<div class="sw"><div class="c" style="background:#0D2A22"></div><div class="m"><b>--accent-tint</b><span>#0D2A22</span><span>zaznaczenia</span></div></div>
+<div class="sw"><div class="c" style="background:#FF6B6B"></div><div class="m"><b>--danger</b><span>#FF6B6B</span><span>7.1:1 · PRZED, błędy</span></div></div>
+<div class="sw"><div class="c" style="background:#2A1416"></div><div class="m"><b>--danger-tint</b><span>#2A1416</span><span>tło bólu</span></div></div>
+<div class="sw"><div class="c" style="background:#F5C451"></div><div class="m"><b>--warning</b><span>#F5C451</span><span>dane przykładowe</span></div></div>
+<div class="sw"><div class="c" style="background:#6AA8FF"></div><div class="m"><b>--info</b><span>#6AA8FF</span><span>8.1:1 · pomoc</span></div></div>
+<div class="sw"><div class="c" style="background:#04130D"></div><div class="m"><b>--on-accent</b><span>#04130D</span><span>12.1:1 na akcencie</span></div></div>
+<div class="sw"><div class="c" style="background:#6FF0C6"></div><div class="m"><b>--accent-hover</b><span>#6FF0C6</span><span>hover CTA</span></div></div>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="fx-h"><div class="wrap">
+<p class="eyebrow">03 · Efekty</p>
+<h2 class="h2" id="fx-h">Warstwy przez hairline. <span>Glow tylko jako delikatny radial.</span></h2>
+<div class="grid g4">
+<div class="fx" style="background:var(--surface);border:1px solid var(--border)">Hairline 1px · 8% bieli</div>
+<div class="fx" style="background:var(--surface);border:1px solid var(--border);background-image:radial-gradient(400px at 0 0,rgba(59,232,176,.07),transparent)">Radial akcentu 6–7% (karta wyróżniona)</div>
+<div class="fx" style="background:#141113;border:1px solid var(--border);background-image:radial-gradient(70% 90% at 0 0,rgba(255,107,107,.12),transparent 70%)">Radial bólu (PRZED)</div>
+<div class="fx" style="background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--border),inset 0 1px 0 rgba(255,255,255,.04)">Secondary: inset 1px + highlight</div>
+</div>
+<p class="spec">Przejścia: 150 ms hover · 200–240 ms wejście · cubic-bezier(.25,.46,.45,.94) · tylko transform/opacity (+ kolory na hover)</p>
+</div></section>
+
+<section class="sec" aria-labelledby="ty-h"><div class="wrap">
+<p class="eyebrow">04 · Typografia — Geist + Geist Mono</p>
+<h2 class="h2" id="ty-h">Skala. <span>Mobile → desktop.</span></h2>
+<div style="margin-top:24px">
+<div class="trow"><span class="meta">Display · 40/44 → 72/72 · 500 · −0.022em</span><span style="font-size:clamp(40px,6vw,72px);line-height:1;font-weight:500;letter-spacing:-.022em">Policzmy to.</span></div>
+<div class="trow"><span class="meta">H1 · 34/38 → 56/60 · 600 · −0.02em</span><span style="font-size:clamp(34px,4.6vw,56px);line-height:1.08;font-weight:600;letter-spacing:-.02em">Zażółć gęślą jaźń</span></div>
+<div class="trow"><span class="meta">H2 · 26/32 → 36/44 · 600 · −0.015em</span><span style="font-size:clamp(26px,3vw,36px);line-height:1.22;font-weight:600;letter-spacing:-.015em">Teza sekcji. <span style="color:var(--text-muted)">Rozwinięcie.</span></span></div>
+<div class="trow"><span class="meta">H3 · 20/28 → 24/32 · 600 · −0.012em</span><span style="font-size:clamp(20px,2vw,24px);line-height:1.33;font-weight:600;letter-spacing:-.012em">Tytuł karty filaru</span></div>
+<div class="trow"><span class="meta">H4 · 17/24 → 18/24 · 600</span><span style="font-size:18px;line-height:24px;font-weight:600">Podtytuł bloku</span></div>
+<div class="trow"><span class="meta">Lead · 17/28 → 19/30 · 400</span><span style="font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--text-secondary)">Akapit wprowadzający z konkretnym efektem biznesowym.</span></div>
+<div class="trow"><span class="meta">Body · 16/26 · 400</span><span style="color:var(--text-secondary)">Treść akapitu w kolorze drugorzędnym, maks. 640px szerokości.</span></div>
+<div class="trow"><span class="meta">Small · 14/20 · 400–500</span><span style="font-size:14px;line-height:20px;color:var(--text-muted)">Linki nawigacji, opisy pomocnicze</span></div>
+<div class="trow"><span class="meta">Label · Mono 12/16 · 500 · +0.08em · UPPERCASE</span><span style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">Co z tym robimy</span></div>
+<div class="trow"><span class="meta">Liczba · Mono 40 → 56 · 500 · −0.03em</span><span style="font-family:var(--mono);font-size:clamp(40px,4.6vw,56px);line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--accent)">−72%</span></div>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="bt-h"><div class="wrap">
+<p class="eyebrow">05 · Przyciski i etykiety</p>
+<h2 class="h2" id="bt-h">Jedno primary na widok.</h2>
+<div class="grid g3">
+<div class="card"><div><a class="btn btn-p" href="#wycena">Wyceń projekt</a></div><p class="spec">bg #3BE8B0 → hover #6FF0C6
+color #04130D · 15px/600
+h 44px · px 20px · radius 9999px</p></div>
+<div class="card"><div><a class="btn btn-s" href="#diagnoza">Zobacz realizacje</a></div><p class="spec">bg rgba(255,255,255,.05)
+inset 0 0 0 1px var(--border)
+hover rgba(255,255,255,.08)</p></div>
+<div class="card"><div><a class="btn btn-g" href="#proces">Proces</a></div><p class="spec">transparent · #8B939E · 14px
+h 36px · px 12px
+hover #F4F6F6</p></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">
+<span class="badge b-n">Platformy Web</span><span class="badge b-a">Agent AI</span><span class="badge b-w">Dane przykładowe</span><span class="badge b-d">Ręcznie</span><span class="badge b-n b-m">NEXT.JS</span><span class="badge b-n b-m">N8N</span>
+</div>
+</div></section>
+
+<section class="sec" id="uslugi" aria-labelledby="us-h"><div class="wrap">
+<p class="eyebrow">06 · 3 filary oferty + typy rozwiązań</p>
+<h2 class="h2" id="us-h">Dobieramy rozwiązanie do procesu. <span>Nie każdy problem potrzebuje AI.</span></h2>
+<div class="grid g3">
+<article class="card hov"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><span class="badge b-n b-m" style="align-self:flex-start">WEB</span><h3>Serwisy i platformy</h3><ul class="list"><li>Strony sprzedażowe i landing pages</li><li>Portale z panelem klienta</li><li>Systemy zamówień i rezerwacji</li></ul><p style="font-size:14px;color:var(--text-muted)">Ma sens, gdy: ruch jest, a konwersja lub obsługa zamówień kuleje.</p><div class="stack"><span class="badge b-n b-m">NEXT.JS</span><span class="badge b-n b-m">SUPABASE</span><span class="badge b-n b-m">VERCEL</span></div></article>
+<article class="card hov"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="badge b-n b-m" style="align-self:flex-start">MOBILE</span><h3>Aplikacje mobilne i PWA</h3><ul class="list"><li>Aplikacje iOS / Android</li><li>PWA działające offline</li><li>Aplikacje dla zespołów w terenie</li></ul><p style="font-size:14px;color:var(--text-muted)">Ma sens, gdy: praca dzieje się poza biurem albo klient wraca regularnie.</p><div class="stack"><span class="badge b-n b-m">REACT NATIVE</span><span class="badge b-n b-m">PWA</span></div></article>
+<article class="card hov" style="background-image:radial-gradient(400px at 0 0,rgba(59,232,176,.06),transparent)"><span class="ic on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span class="badge b-a b-m" style="align-self:flex-start">AI</span><h3>Automatyzacja i agenci AI</h3><ul class="list"><li><span><b style="color:var(--text-primary);font-weight:600">Automatyzacja regułowa</b>: jeśli A, to B, bez AI</span></li><li><span><b style="color:var(--text-primary);font-weight:600">Agent AI</b>: czyta, ocenia, odpowiada</span></li><li><span><b style="color:var(--text-primary);font-weight:600">Integracje</b>: CRM, poczta, ERP, API</span></li></ul><div class="stack"><span class="badge b-n b-m">CLAUDE API</span><span class="badge b-n b-m">N8N</span><span class="badge b-n b-m">MAKE</span></div></article>
+</div>
+</div></section>
+
+<section class="sec" id="diagnoza" aria-labelledby="dg-h"><div class="wrap">
+<p class="eyebrow">07 · Szybka diagnoza — interaktywna</p>
+<h2 class="h2" id="dg-h">Zaznacz, co rozpoznajesz w swojej firmie. <span>Pokażemy, od czego zacząć.</span></h2>
+<div class="grid g3" id="diag-list">
+<button class="diag" role="checkbox" aria-checked="false" data-cat="ai"><span class="top"><span class="badge b-n b-m">AI</span><span class="chk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#04130D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><q>Na zapytania odpowiadamy po kilku godzinach, a część leadów po prostu ginie.</q><span class="ans"><small>Co z tym robimy</small><span>Agent AI kwalifikuje lead i odpowiada od razu, a pełne dane trafiają do CRM.</span></span></button>
+<button class="diag" role="checkbox" aria-checked="false" data-cat="ai"><span class="top"><span class="badge b-n b-m">AI</span><span class="chk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#04130D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><q>Te same dane wpisujemy ręcznie w trzech programach.</q><span class="ans"><small>Co z tym robimy</small><span>Integracja przenosi dane automatycznie. Bez AI, jeśli reguły wystarczą.</span></span></button>
+<button class="diag" role="checkbox" aria-checked="false" data-cat="web"><span class="top"><span class="badge b-n b-m">WEB</span><span class="chk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#04130D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><q>Strona ma ruch, ale prawie nikt nie wypełnia formularza.</q><span class="ans"><small>Co z tym robimy</small><span>Przebudowa ścieżki konwersji, szybsze ładowanie i jasne CTA.</span></span></button>
+<button class="diag" role="checkbox" aria-checked="false" data-cat="web"><span class="top"><span class="badge b-n b-m">WEB</span><span class="chk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#04130D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><q>Zamówienia przyjmujemy mailem i telefonicznie, potem przepisujemy do arkusza.</q><span class="ans"><small>Co z tym robimy</small><span>Panel zamówień z kontem klienta, statusami i eksportem.</span></span></button>
+<button class="diag" role="checkbox" aria-checked="false" data-cat="mobile"><span class="top"><span class="badge b-n b-m">MOBILE</span><span class="chk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#04130D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><q>Ekipa w terenie wypełnia papierowe protokoły, które ktoś potem przepisuje.</q><span class="ans"><small>Co z tym robimy</small><span>Aplikacja z formularzem offline, zdjęciami i podpisem klienta.</span></span></button>
+<button class="diag" role="checkbox" aria-checked="false" data-cat="mobile"><span class="top"><span class="badge b-n b-m">MOBILE</span><span class="chk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#04130D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><q>Klienci pytają o status zamówienia, a my szukamy go w kilku miejscach.</q><span class="ans"><small>Co z tym robimy</small><span>PWA z powiadomieniami i statusem w czasie rzeczywistym.</span></span></button>
+</div>
+<div class="result" aria-live="polite">
+<div style="display:flex;align-items:center;gap:16px"><span class="num" id="diag-count">0</span><p id="diag-text">Zaznacz sytuacje, które Cię dotyczą. Wynik pojawi się tutaj.</p></div>
+<a class="btn btn-p" id="diag-cta" href="#wycena" aria-disabled="true" style="opacity:.4;pointer-events:none">Przejdź do wyceny</a>
+</div>
+<p class="spec">Treści kart: przykładowe [DO UZUPEŁNIENIA]. Karta: role="checkbox", Space/Enter, wynik w aria-live, CTA prefiluje konfigurator.</p>
+</div></section>
+
+<section class="sec" id="przed-po" aria-labelledby="ba-h"><div class="wrap">
+<p class="eyebrow">08 · Przed / Po — suwak GPU-only</p>
+<h2 class="h2" id="ba-h">Ten sam proces, przed i po wdrożeniu. <span>Przesuń, żeby porównać.</span></h2>
+<div class="tabs" role="tablist" aria-label="Scenariusz">
+<button class="tab" role="tab" aria-selected="true" data-s="ai">AI · obsługa leada</button><button class="tab" role="tab" aria-selected="false" data-s="web">Web · zamówienie</button><button class="tab" role="tab" aria-selected="false" data-s="mobile">Mobile · protokół</button>
+</div>
+<div class="ba" id="ba" style="margin-top:16px">
+<div class="layer after"><div class="inner"><span class="lab">Po</span><span class="metric" id="ba-a-m">4 min</span><ul class="list" id="ba-a-l"><li>Agent odpowiada od razu</li><li>Lead oceniony i w CRM</li><li>Handlowiec dostaje gotowe podsumowanie</li></ul></div></div>
+<div class="clip"><div class="before layer"><div class="inner"><span class="lab">Przed</span><span class="metric" id="ba-b-m">4 h</span><ul class="list x" id="ba-b-l"><li>Odpowiedź ręcznie, po godzinach</li><li>Dane przepisywane do CRM</li><li>Część leadów ginie</li></ul></div></div></div>
+<div class="handle" aria-hidden="true"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+</div>
+<div class="range"><label for="ba-r">Przed ↔ Po</label><input id="ba-r" type="range" min="0" max="100" value="50" aria-valuetext="50% widoku przed"><span class="badge b-w">Dane przykładowe</span></div>
+<p class="spec">Mechanika: .clip translateX(p−100%) + .before translateX(100−p%) + uchwyt translateX(p%). Zero animacji width/clip-path.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="du-h"><div class="wrap">
+<p class="eyebrow">09 · Biznes + Technologia</p>
+<h2 class="h2" id="du-h">Jedna osoba pilnuje opłacalności. <span>Zespół buduje technologię.</span></h2>
+<div class="dual">
+<div><span class="badge b-n b-m" style="align-self:flex-start">BIZNES</span><h3 style="font-size:20px;line-height:28px;font-weight:600">Proces i ROI</h3><ul class="list"><li>Mapa procesu i koszt obecnego stanu</li><li>Decyzja: reguły, AI czy aplikacja</li><li>Mierniki sukcesu przed startem</li></ul></div>
+<div class="join" aria-hidden="true">łączymy</div>
+<div><span class="badge b-a b-m" style="align-self:flex-start">TECHNOLOGIA</span><h3 style="font-size:20px;line-height:28px;font-weight:600">Kod, AI, integracje</h3><ul class="list"><li>Web, mobile i automatyzacje w jednym repozytorium</li><li>Kod i dane należą do Ciebie</li><li>Testy, monitoring, utrzymanie</li></ul></div>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="st-h"><div class="wrap">
+<p class="eyebrow">10 · Liczniki — Mono + akcent</p>
+<h2 class="h2" id="st-h">Wynik zawsze jako liczba.</h2>
+<div class="grid g3">
+<div class="stat"><b>[XX]%</b><span>krótszy czas obsługi zapytania [DO UZUPEŁNIENIA]</span></div>
+<div class="stat"><b>[XX] h</b><span>odzyskanych godzin miesięcznie [DO UZUPEŁNIENIA]</span></div>
+<div class="stat"><b>[X,X]×</b><span>wyższa konwersja formularza [DO UZUPEŁNIENIA]</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="proces" aria-labelledby="pr-h"><div class="wrap">
+<p class="eyebrow">11 · Proces — makieta w stylu produktowym</p>
+<h2 class="h2" id="pr-h">Od briefu do wdrożenia. <span>Widzisz każdy krok.</span></h2>
+<div class="mock" role="img" aria-label="Makieta panelu projektu z 4 krokami współpracy i podglądem agenta AI">
+<div class="bar"><span class="chip on">Przegląd</span><span class="chip">Zadania</span><span class="chip">Integracje</span><span class="chip">API</span></div>
+<div class="body">
+<div class="steps">
+<div class="step"><span class="n">01</span><div><h4>Analiza i specyfikacja</h4><p>Mapa procesu, cele i budżet.</p><div class="row"><span class="badge b-a">Gotowe</span><span class="code">spec.md</span></div></div></div>
+<div class="step"><span class="n">02</span><div><h4>Prototyp UX/UI</h4><p>Klikalny prototyp do akceptacji.</p><div class="row"><span class="badge b-a">Gotowe</span></div></div></div>
+<div class="step"><span class="n">03</span><div><h4>Kodowanie i automatyzacja AI</h4><p>Sprinty z podglądem na żywo.</p><div class="row"><span class="badge b-n">W toku</span><span class="code">POST /api/brief</span><span class="code">mcp: crm.create_lead</span></div></div></div>
+<div class="step"><span class="n">04</span><div><h4>Wdrożenie, testy i opieka</h4><p>Monitoring i rozwój po starcie.</p><div class="row"><span class="badge b-n">Zaplanowane</span></div></div></div>
+</div>
+<div class="side">
+<span class="lab" style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)">Agent · podgląd</span>
+<p class="bubble me">Nowe zapytanie: sklep, 40 zamówień dziennie, chcą panel B2B.</p>
+<p class="bubble">Zakwalifikowano: Platforma Web + integracja ERP. Budżet orientacyjny wysłany, spotkanie zaproponowane.</p>
+<p class="log"><b>✓</b> crm.create_lead · 1.2 s<br><b>✓</b> mail.send_summary · 0.8 s</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="wycena" aria-labelledby="fm-h"><div class="wrap">
+<p class="eyebrow">12 · Konfigurator i formularz</p>
+<h2 class="h2" id="fm-h">Krok 1 z 4. <span>Typ projektu.</span></h2>
+<div class="form">
+<div class="progress" aria-label="Postęp: krok 1 z 4"><i class="done"></i><i></i><i></i><i></i></div>
+<div class="tiles" role="group" aria-label="Typ projektu">
+<button class="tile" role="checkbox" aria-checked="true">Strona</button><button class="tile" role="checkbox" aria-checked="false">Platforma Web</button><button class="tile" role="checkbox" aria-checked="false">Aplikacja mobilna</button><button class="tile" role="checkbox" aria-checked="false">Automatyzacja AI</button><button class="tile" role="checkbox" aria-checked="false">Pakiet łączony</button>
+</div>
+<div class="field"><label for="f-n">Imię</label><input class="inp" id="f-n" placeholder="Jan" autocomplete="given-name"></div>
+<div class="field"><label for="f-e">E-mail lub WhatsApp</label><input class="inp bad" id="f-e" value="jan@" aria-invalid="true" aria-describedby="f-e-err"><span class="err" id="f-e-err">Podaj poprawny e-mail lub numer telefonu.</span></div>
+<div class="field"><label for="f-d">Krótki opis</label><textarea class="inp" id="f-d" placeholder="Co chcesz usprawnić?"></textarea></div>
+<label class="consent"><input type="checkbox">Zgadzam się na kontakt w sprawie wyceny zgodnie z polityką prywatności.</label>
+<div><button class="btn btn-p" type="button">Wyślij brief</button></div>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="lg-h"><div class="wrap">
+<p class="eyebrow">13 · Znak zastępczy</p>
+<h2 class="h2" id="lg-h">Logo Nexora Studio. <span>Znak tymczasowy, geometryczny.</span></h2>
+<div class="grid g4">
+<div class="lg" style="background:#0A0B0D"><span class="logo"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#111316" stroke="rgba(255,255,255,.16)"/><circle cx="9" cy="13" r="3" fill="#3BE8B0"/><path d="M13 8h6M13 13h6M13 18h4" stroke="#F4F6F6" stroke-width="1.8" stroke-linecap="round"/></svg>Nexora</span></div>
+<div class="lg" style="background:#171A1E"><span class="logo"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#0A0B0D" stroke="rgba(255,255,255,.16)"/><circle cx="9" cy="13" r="3" fill="#3BE8B0"/><path d="M13 8h6M13 13h6M13 18h4" stroke="#F4F6F6" stroke-width="1.8" stroke-linecap="round"/></svg>Nexora</span></div>
+<div class="lg" style="background:#F4F6F6"><span class="logo" style="color:#0A0B0D"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#0A0B0D"/><circle cx="9" cy="13" r="3" fill="#3BE8B0"/><path d="M13 8h6M13 13h6M13 18h4" stroke="#F4F6F6" stroke-width="1.8" stroke-linecap="round"/></svg>Nexora</span></div>
+<div class="lg" style="background:#3BE8B0"><span class="logo" style="color:#04130D"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#04130D"/><circle cx="9" cy="13" r="3" fill="#3BE8B0"/><path d="M13 8h6M13 13h6M13 18h4" stroke="#F4F6F6" stroke-width="1.8" stroke-linecap="round"/></svg>Nexora</span></div>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="av-h"><div class="wrap">
+<p class="eyebrow">14 · Czego unikać</p>
+<h2 class="h2" id="av-h">Antywzorce z obu stron wzorcowych.</h2>
+<div class="grid g3">
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Magenta i neonowy glow</b><p>#F35FFF / #8B019F to sygnatura konkurenta z tej samej branży. Do tego ciężkie kolorowe cienie.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Indygo jako kolor marki</b><p>#5E6AD2 / #7170FF to sygnatura Linear.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Canvas / wideo w Hero</b><p>Animowane tło z kodem działa także na 375px. U nas statyczny poster SVG.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Poziomy scroll na mobile</b><p>Wzorzec ma overflow 361 &gt; 360px. U nas twarde 0.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Diagnoza bez wyniku</b><p>Zaznaczenia muszą prowadzić do rekomendacji i CTA.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Kopiowanie treści i liczb</b><p>Żadnych cudzych cytatów, ocen, logotypów, case studies ani zdjęć zespołu.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>3+ rodziny fontów</b><p>Limit to 2: Geist + Geist Mono przez next/font.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Kalkulator poza stroną</b><p>Osobna subdomena i inny motyw zrywają ciągłość. U nas #wycena na tej samej stronie.</p></div>
+<div class="ban"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><b>Tekst #5F6670 na treść</b><p>Kontrast 3.4:1 nie spełnia WCAG AA. Tylko numeracja i dekoracja.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer class="wrap foot">Podgląd systemu marki Nexora Studio (nazwa robocza) · fuzja: UI wg linear.app, konwersja wg agenciai.pl · 2026-12-18 · dokument wewnętrzny</footer>
+
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('#diag-list .diag'));
+var cnt=document.getElementById('diag-count'),txt=document.getElementById('diag-text'),cta=document.getElementById('diag-cta');
+var names={web:'Serwisy i platformy (Web)',mobile:'Aplikacje mobilne i PWA',ai:'Automatyzacja i agenci AI'};
+function upd(){
+var sel=cards.filter(function(c){return c.getAttribute('aria-checked')==='true'});
+var by={web:0,mobile:0,ai:0};sel.forEach(function(c){by[c.dataset.cat]++});
+cnt.textContent=sel.length;
+if(!sel.length){txt.textContent='Zaznacz sytuacje, które Cię dotyczą. Wynik pojawi się tutaj.';cta.style.opacity='.4';cta.style.pointerEvents='none';cta.setAttribute('aria-disabled','true');return}
+var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]})[0];
+var multi=Object.keys(by).filter(function(k){return by[k]>0}).length>1;
+txt.innerHTML='Zacznij od filaru <b>'+names[top]+'</b>'+(multi?' i rozważ <b>pakiet łączony</b>.':'.');
+cta.style.opacity='1';cta.style.pointerEvents='auto';cta.removeAttribute('aria-disabled');
+}
+cards.forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-checked',c.getAttribute('aria-checked')==='true'?'false':'true');upd()})});
+document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){t.setAttribute('aria-checked',t.getAttribute('aria-checked')==='true'?'false':'true')})});
+var ba=document.getElementById('ba'),r=document.getElementById('ba-r');
+r.addEventListener('input',function(){ba.style.setProperty('--p',r.value);r.setAttribute('aria-valuetext',r.value+'% widoku przed')});
+var data={
+ai:{b:'4 h',bl:['Odpowiedź ręcznie, po godzinach','Dane przepisywane do CRM','Część leadów ginie'],a:'4 min',al:['Agent odpowiada od razu','Lead oceniony i w CRM','Handlowiec dostaje gotowe podsumowanie']},
+web:{b:'7 kroków',bl:['Zamówienie mailem lub telefonicznie','Ręczne potwierdzenie','Brak statusu dla klienta'],a:'3 kroki',al:['Koszyk i płatność online','Automatyczne potwierdzenie','Status w panelu klienta']},
+mobile:{b:'2 dni',bl:['Papierowy protokół','Przepisywanie w biurze','Zgubione zdjęcia'],a:'15 min',al:['Formularz offline w aplikacji','Zdjęcia i podpis na miejscu','PDF od razu u klienta']}
+};
+function li(arr){return arr.map(function(x){return '<li>'+x+'</li>'}).join('')}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});t.setAttribute('aria-selected','true');
+var d=data[t.dataset.s];document.getElementById('ba-b-m').textContent=d.b;document.getElementById('ba-a-m').textContent=d.a;document.getElementById('ba-b-l').innerHTML=li(d.bl);document.getElementById('ba-a-l').innerHTML=li(d.al);
+})});
+})();
+</script>
+</body>
+</html>

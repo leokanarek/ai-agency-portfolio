@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# environment variables (never commit)
+.env*
+
+# local Claude Code settings and Playwright MCP artifacts
+.claude/settings.local.json
+.playwright-mcp/
