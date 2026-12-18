@@ -1,0 +1,381 @@
+import type { Dictionary } from "./types";
+
+/**
+ * Polish dictionary — the only source of UI copy.
+ * Values in square brackets ([XX], [DO UZUPEŁNIENIA], [kontakt@...]) are placeholders to replace before launch.
+ */
+export const pl: Dictionary = {
+  meta: {
+    siteName: "Nexora Studio",
+    title: "Nexora Studio — strony, aplikacje mobilne i automatyzacje AI",
+    description:
+      "Projektujemy i wdrażamy serwisy internetowe, aplikacje mobilne i automatyzacje AI, które skracają obsługę klienta, podnoszą konwersję i odciążają zespół.",
+  },
+  common: {
+    skipToContent: "Przejdź do treści",
+    sampleData: "Dane przykładowe",
+    toFill: "[DO UZUPEŁNIENIA]",
+  },
+  nav: {
+    homeLabel: "Nexora Studio, strona główna",
+    primaryLabel: "Główna nawigacja",
+    links: [
+      { href: "#uslugi", label: "Usługi" },
+      { href: "#realizacje", label: "Realizacje" },
+      { href: "#proces", label: "Proces" },
+      { href: "#wycena", label: "Wycena" },
+    ],
+    cta: "Wyceń projekt",
+    menuOpen: "Otwórz menu",
+    menuClose: "Zamknij menu",
+    mobileMenuLabel: "Menu",
+    language: {
+      label: "Język strony",
+      current: "PL",
+      options: [
+        { code: "pl", label: "PL", available: true, unavailableHint: "" },
+        { code: "en", label: "EN", available: false, unavailableHint: "Wersja angielska w przygotowaniu" },
+      ],
+    },
+  },
+  hero: {
+    eyebrow: "Web · Mobile · Automatyzacje AI",
+    title: {
+      strong: "Strony, aplikacje i automatyzacje AI w jednym zespole.",
+      muted: "Mierzymy efekt, nie liczbę funkcji.",
+    },
+    lead: "Budujemy serwisy, aplikacje mobilne i automatyzacje, które skracają obsługę klienta, podnoszą konwersję i odciążają Twój zespół. Każdy projekt zaczynamy od liczby, którą chcesz poprawić.",
+    primaryCta: "Uruchom kalkulator wyceny",
+    secondaryCta: "Zobacz realizacje",
+    metricsLabel: "Wybrane wyniki",
+    metrics: [
+      { value: "4 min", label: "odpowiedź na lead zamiast 4 godzin" },
+      { value: "[XX]%", label: "wyższa konwersja po przebudowie ścieżki" },
+      { value: "[XX] h", label: "ręcznej pracy mniej co miesiąc" },
+    ],
+    stackLabel: "Technologie",
+    stack: ["Next.js", "React Native", "Supabase", "Vercel", "Claude API", "n8n", "Make.com"],
+    poster: {
+      ariaLabel:
+        "Schemat: strona internetowa, aplikacja mobilna i agent AI połączone w jeden proces obsługi klienta.",
+      url: "twojafirma.pl",
+      webLabel: "WEB",
+      webCta: "Wyceń projekt",
+      conversionLabel: "konwersja",
+      mobileLabel: "MOBILE",
+      mobileRows: ["Protokół #128", "Zdjęcia: 6", "Podpis klienta"],
+      aiLabel: "AGENT AI",
+      aiRows: ["lead zakwalifikowany", "zapis w CRM", "odpowiedź wysłana · 4 min"],
+      hubLabel: "Twój proces",
+    },
+  },
+  diagnosis: {
+    eyebrow: "Szybka diagnoza",
+    title: {
+      strong: "Zaznacz, co brzmi znajomo.",
+      muted: "Pokażemy, od czego zacząć.",
+    },
+    lead: "Wybierz sytuacje, które dotyczą Twojej firmy. Na tej podstawie podpowiemy kierunek i wstępnie uzupełnimy kalkulator wyceny.",
+    draftNote: "[DO UZUPEŁNIENIA] Przykładowe sytuacje, do weryfikacji z realnymi rozmowami z klientami.",
+    groupLabel: "Sytuacje do wyboru",
+    solutionLabel: "Co z tym robimy",
+    pillarBadges: { web: "WEB", mobile: "MOBILE", ai: "AI" },
+    pillarNames: { web: "serwis internetowy", mobile: "aplikacja mobilna", ai: "automatyzacja i AI" },
+    items: {
+      "web-no-leads": {
+        pain: "„Strona wygląda dobrze, ale prawie nikt przez nią do nas nie pisze.”",
+        solution:
+          "Przebudowujemy ścieżkę od wejścia do kontaktu: szybkie ładowanie, jasna oferta, krótki formularz i pomiar konwersji od pierwszego dnia.",
+      },
+      "web-manual-orders": {
+        pain: "„Zamówienia przychodzą mailem i trafiają do arkusza, a potem przepisujemy je ręcznie.”",
+        solution:
+          "Budujemy system zamówień z płatnościami online i panelem administracyjnym, więc dane wpisuje klient, a nie Twój zespół.",
+      },
+      "web-status-calls": {
+        pain: "„Klienci dzwonią, żeby zapytać, na jakim etapie jest ich zlecenie.”",
+        solution:
+          "Dajemy klientom panel ze statusem zlecenia, dokumentami i historią, a Twoim ludziom mniej telefonów.",
+      },
+      "mobile-paper-reports": {
+        pain: "„Ekipa w terenie wypełnia protokoły na papierze, a biuro przepisuje je wieczorem.”",
+        solution:
+          "Tworzymy aplikację działającą bez zasięgu: zdjęcia, podpis klienta i gotowy PDF w biurze kilka minut po zakończeniu pracy.",
+      },
+      "mobile-returning-clients": {
+        pain: "„Klienci regularnie do nas wracają, ale nie mamy dla nich nic na telefonie.”",
+        solution:
+          "Projektujemy aplikację lub PWA z rezerwacjami, przypomnieniami i historią usług, która skraca drogę do kolejnego zakupu.",
+      },
+      "ai-slow-lead-response": {
+        pain: "„Odpisujemy na zapytania po kilku godzinach, a klient rozmawia już z konkurencją.”",
+        solution:
+          "Wdrażamy automatyczną kwalifikację leada: odpowiedź w kilka minut, zapis w CRM i powiadomienie handlowca o gorących tematach.",
+      },
+      "ai-repeated-questions": {
+        pain: "„Codziennie odpowiadamy na te same pytania o ceny, terminy i dostępność.”",
+        solution:
+          "Uruchamiamy asystenta AI opartego na Twoich dokumentach, który odpowiada w granicach ustalonych reguł i przekazuje trudne sprawy człowiekowi.",
+      },
+      "ai-manual-copy-paste": {
+        pain: "„Przeklejamy dane z formularzy, maili i faktur między systemami.”",
+        solution:
+          "Łączymy formularze, pocztę i CRM automatyzacją regułową. Często bez AI, bo prosta reguła jest tańsza i pewniejsza.",
+      },
+    },
+    result: {
+      emptyTitle: "Nie zaznaczono jeszcze żadnej sytuacji.",
+      emptyHint: "Zaznacz co najmniej jedną kartę, żeby zobaczyć rekomendację.",
+      countLabel: { one: "zaznaczona sytuacja", few: "zaznaczone sytuacje", many: "zaznaczonych sytuacji" },
+      recommendationLabel: "Rekomendacja",
+      recommendations: {
+        web: {
+          title: "Serwis lub platforma internetowa",
+          text: "Największy efekt da uporządkowanie strony i procesów, które dziś obsługujesz ręcznie przez maila i arkusze.",
+        },
+        mobile: {
+          title: "Aplikacja mobilna lub PWA",
+          text: "Twoje problemy dotyczą pracy w terenie lub stałych klientów, a tu telefon jest najkrótszą drogą.",
+        },
+        ai: {
+          title: "Automatyzacja i agenci AI",
+          text: "Najwięcej czasu tracisz na powtarzalnej obsłudze. Zaczniemy od tego, co da się zautomatyzować regułami, a AI dodamy tam, gdzie ma sens.",
+        },
+        combined: {
+          title: "Pakiet łączony",
+          text: "Twoje sytuacje dotyczą kilku obszarów. Zaplanujemy wdrożenie etapami, tak żeby pierwszy etap zwrócił się najszybciej.",
+        },
+      },
+      dominantHint: "Najwięcej sygnałów: {pillar}.",
+      cta: "Przejdź do wyceny",
+      ctaDisabledHint: "Zaznacz co najmniej jedną sytuację",
+      privacyNote: "Nie zbieramy tu żadnych danych. Wybór zostaje w Twojej przeglądarce.",
+    },
+  },
+  services: {
+    eyebrow: "Usługi",
+    title: {
+      strong: "Trzy obszary, jeden zespół.",
+      muted: "Wybieramy narzędzie do problemu, a nie odwrotnie.",
+    },
+    lead: "Łączymy stronę, aplikację i automatyzację tam, gdzie to się opłaca. Tam, gdzie wystarczy jedno z nich, mówimy to wprost.",
+    outcomesLabel: "Co zyskujesz",
+    makesSenseLabel: "Ma sens, gdy",
+    stackLabel: "Technologie",
+    pillars: [
+      {
+        id: "web",
+        title: "Serwisy i platformy internetowe",
+        description: "Strony sprzedażowe, portale z panelem klienta i dedykowane systemy zamówień.",
+        outcomes: [
+          "Strona ładuje się w mniej niż 2 sekundy na telefonie",
+          "Zamówienia i zapytania trafiają prosto do systemu",
+          "Panel klienta zamiast telefonów o status",
+        ],
+        makesSense:
+          "strona ma sprzedawać, a nie tylko istnieć, albo obsługa zamówień i klientów wymaga dziś ręcznej pracy.",
+        stack: ["Next.js", "Supabase", "Vercel", "TypeScript"],
+      },
+      {
+        id: "mobile",
+        title: "Aplikacje mobilne i PWA",
+        description: "Szybkie aplikacje na iOS i Androida oraz aplikacje webowe działające jak natywne.",
+        outcomes: [
+          "Praca w terenie bez papieru i bez zasięgu",
+          "Powiadomienia, które przypominają o Twojej usłudze",
+          "Jedna baza kodu dla iOS i Androida",
+        ],
+        makesSense:
+          "klienci lub pracownicy wracają do usługi regularnie albo pracują poza biurem. Przy jednorazowym kontakcie wystarczy dobra strona.",
+        stack: ["React Native", "Expo", "PWA", "Supabase"],
+      },
+      {
+        id: "ai",
+        title: "Automatyzacja i agenci AI",
+        description: "Automatyczna obsługa leadów, połączenie CRM, poczty i formularzy oraz dedykowani asystenci AI.",
+        outcomes: [
+          "Odpowiedź na zapytanie w minuty, nie w godziny",
+          "Dane wpisane raz trafiają do wszystkich systemów",
+          "Asystent AI z kontrolą i przekazaniem do człowieka",
+        ],
+        makesSense:
+          "ten sam proces powtarzasz dziesiątki razy w tygodniu i potrafisz opisać, jak powinien przebiegać.",
+        stack: ["Claude API", "n8n", "Make.com", "REST API"],
+      },
+    ],
+    aiTypes: {
+      eyebrow: "Automatyzacja, agent czy integracja",
+      title: {
+        strong: "Nie każdy proces potrzebuje AI.",
+        muted: "Tak rozróżniamy trzy typy rozwiązań.",
+      },
+      whenLabel: "Kiedy ma sens",
+      whenNotLabel: "Kiedy nie",
+      items: [
+        {
+          id: "rules",
+          name: "Automatyzacja regułowa",
+          badge: "BEZ AI",
+          description: "Stałe reguły: jeśli przyszedł formularz, utwórz wpis w CRM i wyślij potwierdzenie.",
+          when: "Proces jest powtarzalny, a każdy przypadek wygląda podobnie.",
+          whenNot: "Każde zgłoszenie wymaga przeczytania i oceny treści.",
+        },
+        {
+          id: "agent",
+          name: "Agent AI",
+          badge: "AI",
+          description: "Model językowy czyta, klasyfikuje i odpowiada w granicach, które ustalamy razem z Tobą.",
+          when: "Masz dużo wiadomości w swobodnej formie i jasne zasady odpowiedzi.",
+          whenNot: "Wystarczy prosta reguła albo pomyłka kosztuje więcej niż ręczna praca.",
+        },
+        {
+          id: "integrations",
+          name: "Integracje",
+          badge: "API",
+          description: "Łączymy CRM, pocztę, formularze i systemy księgowe przez API, żeby dane płynęły same.",
+          when: "Te same dane wpisujesz w kilku miejscach.",
+          whenNot: "Narzędzie ma gotowe połączenie, które w pełni wystarcza.",
+        },
+      ],
+    },
+    dual: {
+      eyebrow: "Biznes + Technologia",
+      title: {
+        strong: "Dwie perspektywy przy każdym projekcie.",
+        muted: "Liczymy zwrot, zanim napiszemy kod.",
+      },
+      connector: "łączymy",
+      columns: [
+        {
+          id: "business",
+          badge: "BIZNES",
+          title: "Czy ten proces się opłaca",
+          points: [
+            "Liczymy, ile dziś kosztuje proces wykonywany ręcznie",
+            "Ustalamy miarę sukcesu przed pierwszą linijką kodu",
+            "Mówimy wprost, gdy wdrożenie się nie zwróci",
+          ],
+        },
+        {
+          id: "technology",
+          badge: "TECHNOLOGIA",
+          title: "Czy to działa i jest bezpieczne",
+          points: [
+            "Kod, architektura i integracje w jednych rękach",
+            "AI pod kontrolą: logi, limity i przekazanie do człowieka",
+            "Kod i dostępy należą do Ciebie od pierwszego dnia",
+          ],
+        },
+      ],
+    },
+  },
+  placeholders: {
+    badge: "W przygotowaniu",
+    cases: {
+      eyebrow: "Realizacje",
+      title: { strong: "Problem, rozwiązanie, wynik.", muted: "Case studies pojawią się w kolejnym etapie." },
+      text: "Tu znajdą się realizacje z filtrem kategorii i porównaniem Przed / Po.",
+    },
+    process: {
+      eyebrow: "Proces",
+      title: { strong: "Cztery kroki współpracy.", muted: "Opis procesu pojawi się w kolejnym etapie." },
+      text: "Analiza i specyfikacja, prototyp UX/UI, kodowanie i automatyzacja, wdrożenie i opieka.",
+    },
+    pricing: {
+      eyebrow: "Wycena",
+      title: { strong: "Kalkulator wyceny.", muted: "Konfigurator pojawi się w kolejnym etapie." },
+      text: "Tu znajdzie się 4-krokowy konfigurator z orientacyjnym budżetem i czasem realizacji.",
+      handoffTitle: "Dane przekazane z diagnozy",
+      handoffEmpty: "Zrób szybką diagnozę powyżej, a wstępnie uzupełnimy wycenę.",
+      projectTypeLabel: "Typ projektu",
+      modulesLabel: "Moduły",
+      noModules: "brak, dobierzesz je w kalkulatorze",
+    },
+  },
+  pricing: {
+    projectTypes: {
+      website: "Strona",
+      webPlatform: "Platforma Web",
+      mobileApp: "Aplikacja mobilna",
+      aiAutomation: "Automatyzacja AI",
+      combined: "Pakiet łączony",
+    },
+    modules: {
+      clientPanel: "Panel klienta",
+      payments: "Płatności online",
+      crmIntegration: "Integracja CRM/API",
+      aiAgent: "Agent AI / chatbot",
+      multilingual: "Wielojęzyczność",
+      adminPanel: "Panel administracyjny",
+    },
+  },
+  footer: {
+    tagline: "Strony, aplikacje mobilne i automatyzacje AI dla firm, które liczą efekty.",
+    nameNote: "Nexora Studio to nazwa robocza.",
+    contactTitle: "Kontakt",
+    email: "[kontakt@twojadomena.pl]",
+    emailHref: "mailto:kontakt@twojadomena.pl",
+    phone: "[+48 ...]",
+    domain: "[https://twojadomena.pl]",
+    navTitle: "Na stronie",
+    legalTitle: "Informacje",
+    privacyLabel: "Polityka prywatności",
+    copyright: "© 2026 Nexora Studio. Wszelkie prawa zastrzeżone.",
+  },
+  privacy: {
+    metaTitle: "Polityka prywatności",
+    metaDescription: "Zasady przetwarzania danych osobowych w serwisie Nexora Studio.",
+    eyebrow: "Informacje prawne",
+    title: "Polityka prywatności",
+    draftNote:
+      "[DO UZUPEŁNIENIA] Bazowa wersja dokumentu. Przed publikacją uzupełnij dane administratora i zweryfikuj treść z prawnikiem.",
+    updated: "Ostatnia aktualizacja: [DO UZUPEŁNIENIA]",
+    backLabel: "Wróć na stronę główną",
+    sections: [
+      {
+        heading: "1. Administrator danych",
+        paragraphs: [
+          "Administratorem danych osobowych jest [DO UZUPEŁNIENIA: pełna nazwa firmy, adres, NIP]. Kontakt w sprawie danych: [kontakt@twojadomena.pl].",
+        ],
+      },
+      {
+        heading: "2. Jakie dane zbieramy",
+        paragraphs: [
+          "Przez formularz briefu zbieramy imię, nazwę firmy, adres e-mail lub numer WhatsApp oraz opis projektu, który sam podajesz.",
+          "Szybka diagnoza i kalkulator wyceny działają w Twojej przeglądarce. Wybrane odpowiedzi zapisujemy tylko w pamięci sesji przeglądarki (sessionStorage) i nie wysyłamy ich, dopóki nie wyślesz briefu.",
+        ],
+      },
+      {
+        heading: "3. Cel i podstawa przetwarzania",
+        paragraphs: [
+          "Dane z formularza przetwarzamy, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b RODO) na podstawie Twojej zgody na kontakt (art. 6 ust. 1 lit. a RODO).",
+          "Możemy też przetwarzać dane w celu ustalenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).",
+        ],
+      },
+      {
+        heading: "4. Odbiorcy danych",
+        paragraphs: [
+          "Dane mogą trafić do dostawców usług, z których korzystamy: hostingu, poczty e-mail, CRM i narzędzi automatyzacji. [DO UZUPEŁNIENIA: lista dostawców i informacja o przekazaniu poza EOG].",
+        ],
+      },
+      {
+        heading: "5. Okres przechowywania",
+        paragraphs: [
+          "Dane z zapytań przechowujemy przez czas potrzebny do obsługi zapytania, a następnie przez [DO UZUPEŁNIENIA] lub do wycofania zgody.",
+        ],
+      },
+      {
+        heading: "6. Twoje prawa",
+        paragraphs: [
+          "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz wycofania zgody w dowolnym momencie. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.",
+        ],
+      },
+      {
+        heading: "7. Pliki cookies",
+        paragraphs: [
+          "Na tym etapie serwis nie używa plików cookies analitycznych ani marketingowych. [DO UZUPEŁNIENIA po dodaniu analityki].",
+        ],
+      },
+    ],
+  },
+};
