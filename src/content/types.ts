@@ -3,12 +3,28 @@ import type { DiagnosisId, Pillar, ProjectModule, ProjectType } from "@/lib/diag
 export const LOCALES = ["pl", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export type NavLink = { href: string; label: string };
+/** `planned`: route from DESIGN-SCHEMA.md that is not built yet (no prefetch, avoids 404 requests). */
+export type NavLink = { href: string; label: string; planned?: boolean };
 
 /** Polish plural forms as returned by Intl.PluralRules("pl"). */
 export type PluralForms = { one: string; few: string; many: string };
 
 export type HeadingPair = { strong: string; muted: string };
+
+/** Icon keys for the "Oferta" mega-menu; mapped to Lucide icons in the component. */
+export type OfferIcon = "globe" | "dashboard" | "smartphone" | "workflow" | "bot" | "graduation";
+
+export type OfferMenuItem = {
+  href: string;
+  title: string;
+  description: string;
+  icon: OfferIcon;
+  /** Shows the "Dostępne wkrótce" badge. */
+  soon?: boolean;
+  planned?: boolean;
+};
+
+export type OfferPillarId = "web" | "mobile" | "ai";
 
 export type Dictionary = {
   meta: {
@@ -24,8 +40,17 @@ export type Dictionary = {
   nav: {
     homeLabel: string;
     primaryLabel: string;
+    offer: {
+      label: string;
+      menuTitle: string;
+      soonBadge: string;
+      items: OfferMenuItem[];
+      allLabel: string;
+      allHref: string;
+    };
     links: NavLink[];
     cta: string;
+    ctaHref: string;
     menuOpen: string;
     menuClose: string;
     mobileMenuLabel: string;
@@ -128,6 +153,23 @@ export type Dictionary = {
   pricing: {
     projectTypes: Record<ProjectType, string>;
     modules: Record<ProjectModule, string>;
+  };
+  cookies: {
+    triggerLabel: string;
+    title: string;
+    text: string;
+    draftNote: string;
+    privacyLabel: string;
+    closeLabel: string;
+  };
+  offerPage: {
+    metaTitle: string;
+    metaDescription: string;
+    badge: string;
+    title: string;
+    lead: string;
+    moreLabel: string;
+    cards: { id: OfferPillarId; title: string; description: string; href: string; illustrationLabel: string }[];
   };
   footer: {
     tagline: string;

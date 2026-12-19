@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
-/* Design tokens: source of truth is BRAND.md (section 2). Do not add colors outside this list. */
+/* Design tokens: source of truth is DESIGN-SCHEMA.md (Dark Neon Glass). Semantic names are kept so every section follows the palette. */
 :root {
-  --bg: #0A0B0D;
-  --surface: #111316;
-  --surface-2: #171A1E;
-  --surface-3: #1F2328;
+  --bg: #050508;
+  --surface: #0D0D12;
+  --surface-2: #12121A;
+  --surface-3: #1A1A24;
   --border: rgba(255, 255, 255, 0.08);
-  --border-strong: #262A30;
-  --text-primary: #F4F6F6;
-  --text-secondary: #C6CED8;
-  --text-muted: #8B939E;
-  --text-subtle: #5F6670;
-  --accent: #3BE8B0;
-  --accent-hover: #6FF0C6;
-  --accent-tint: #0D2A22;
-  --on-accent: #04130D;
+  --border-strong: #26262F;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #8E8E98;
+  --text-subtle: #71717A;
+  --accent: #A855F7;
+  --accent-hover: #C084FC;
+  --accent-strong: #9333EA;
+  --accent-magenta: #C026D3;
+  --accent-tint: #1E1030;
+  --on-accent: #FFFFFF;
+  --glow: rgba(168, 85, 247, 0.18);
+  --glow-border: rgba(168, 85, 247, 0.28);
+  --nav-bg: rgba(14, 12, 22, 0.78);
   --danger: #FF6B6B;
   --danger-tint: #2A1416;
   --warning: #F5C451;
@@ -36,15 +41,21 @@
   --color-text-subtle: var(--text-subtle);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-magenta: var(--accent-magenta);
   --color-accent-tint: var(--accent-tint);
   --color-on-accent: var(--on-accent);
+  --color-glow-border: var(--glow-border);
+  --color-nav: var(--nav-bg);
   --color-danger: var(--danger);
   --color-danger-tint: var(--danger-tint);
   --color-warning: var(--warning);
   --color-info: var(--info);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Two typefaces only (CLAUDE.md): Plus Jakarta Sans for UI, Caveat for handwritten notes. Mono = system stack, nothing loaded. */
+  --font-sans: var(--font-jakarta);
+  --font-hand: var(--font-caveat);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -66,7 +77,7 @@
     background-color: var(--bg);
     color: var(--text-primary);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.011em;
+    letter-spacing: 0;
     overflow-x: clip;
   }
 
@@ -86,13 +97,55 @@
   }
 }
 
-/* Gradients allowed by BRAND.md (static only). */
+/* Static gradients (DESIGN-SCHEMA.md 1). */
 @utility bg-highlight {
-  background-image: radial-gradient(400px at 0 0, rgba(59, 232, 176, 0.06), transparent);
+  background-image: radial-gradient(400px at 0 0, rgba(168, 85, 247, 0.08), transparent);
 }
 
 @utility bg-selected {
-  background-image: radial-gradient(400px at 0 0, rgba(59, 232, 176, 0.07), transparent);
+  background-image: radial-gradient(400px at 0 0, rgba(168, 85, 247, 0.1), transparent);
+}
+
+/* Primary button / accent surface: #9333EA -> #C026D3. */
+@utility bg-accent-gradient {
+  background-image: linear-gradient(135deg, var(--accent-strong), var(--accent-magenta));
+}
+
+/* Card glow: radial at the bottom edge. */
+@utility bg-glow-bottom {
+  background-image: radial-gradient(90% 60% at 50% 100%, var(--glow), transparent 70%);
+}
+
+/* Glass bar used by the header, mega-menu and menu sheet. */
+@utility glass {
+  background-color: var(--nav-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* CTA typing effect: characters appear one by one (opacity only), the cursor blinks. */
+@keyframes char-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.type-char {
+  animation: char-in 80ms linear both;
+  animation-delay: calc(400ms + var(--i) * 65ms);
+}
+
+.type-caret {
+  animation: caret-blink 1s steps(1, end) infinite;
 }
 
 /* Scroll reveal: enabled only after RevealObserver adds .reveal-ready (no JS = content stays visible). */
@@ -124,5 +177,14 @@
   .reveal-ready [data-reveal]:not([data-revealed]) {
     opacity: 1;
     transform: none;
+  }
+
+  .type-char {
+    opacity: 1;
+    animation: none;
+  }
+
+  .type-caret {
+    animation: none;
   }
 }

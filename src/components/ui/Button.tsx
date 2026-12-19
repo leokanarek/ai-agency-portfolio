@@ -6,12 +6,13 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "sm";
 
 const base =
-  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold tracking-[-0.01em] " +
-  "transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.98] " +
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold tracking-[-0.01em] " +
+  "transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-out)] active:scale-[0.98] " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:active:scale-100";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-on-accent hover:bg-accent-hover aria-disabled:hover:bg-accent",
+  primary:
+    "bg-accent-gradient text-on-accent shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),0_8px_24px_-8px_rgba(168,85,247,0.55)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28),0_10px_28px_-8px_rgba(192,38,211,0.6)]",
   secondary:
     "bg-white/5 text-text-primary shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgba(255,255,255,0.04)] hover:bg-white/8",
   ghost: "font-medium text-text-muted hover:bg-white/5 hover:text-text-primary",
@@ -25,7 +26,7 @@ const sizes: Record<Size, string> = {
 type StyleProps = { variant?: Variant; size?: Size; className?: string; children: ReactNode };
 
 export function buttonClasses({ variant = "primary", size = "md", className }: Omit<StyleProps, "children">) {
-  // Ghost buttons have a single compact size (BRAND.md 5: h 36px, px 12px, 14px).
+  // Ghost buttons have a single compact size (h 36px, px 12px, 14px).
   const sizeClasses = variant === "ghost" ? "h-9 px-3 text-sm" : sizes[size];
   return cn(base, variants[variant], sizeClasses, className);
 }

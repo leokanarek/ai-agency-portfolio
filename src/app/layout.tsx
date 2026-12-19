@@ -1,22 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import { getDictionary } from "@/content";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { CookieTrigger } from "@/components/layout/CookieTrigger";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Handwritten face: only for team names and press annotations (DESIGN-SCHEMA.md 1).
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin", "latin-ext"],
   display: "swap",
+  preload: false,
 });
 
 const dict = getDictionary("pl");
@@ -28,17 +31,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0B0D",
+  themeColor: "#050508",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pl" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="pl" className={`${jakarta.variable} ${caveat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[60] rounded-xl bg-accent-gradient px-4 py-2 text-sm font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           {dict.common.skipToContent}
         </a>
@@ -47,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {children}
         </main>
         <SiteFooter footer={dict.footer} nav={dict.nav} siteName={dict.meta.siteName} />
+        <CookieTrigger cookies={dict.cookies} />
         <RevealObserver />
       </body>
     </html>

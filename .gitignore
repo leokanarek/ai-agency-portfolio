@@ -36,3 +36,6 @@ next-env.d.ts
 # local Claude Code settings and Playwright MCP artifacts
 .claude/settings.local.json
 .playwright-mcp/
+
+# third-party reference screenshots (local only, not for public repo)
+docs/brand-research/references/

@@ -1,0 +1,36 @@
+import { cn } from "@/lib/cn";
+import { PillBadge } from "./PillBadge";
+
+type SectionHeaderProps = {
+  badge: string;
+  title: string;
+  lead?: string;
+  as?: "h1" | "h2";
+  id?: string;
+  className?: string;
+};
+
+/** Centered section header (DESIGN-SCHEMA.md 2.3): PillBadge → large white heading → short grey description. */
+export function SectionHeader({ badge, title, lead, as: Tag = "h2", id, className }: SectionHeaderProps) {
+  return (
+    <div className={cn("mx-auto flex max-w-[760px] flex-col items-center text-center", className)}>
+      <PillBadge>{badge}</PillBadge>
+      <Tag
+        id={id}
+        className={cn(
+          "mt-5 font-semibold text-balance text-text-primary",
+          Tag === "h1"
+            ? "text-[34px] leading-[40px] tracking-[-0.02em] lg:text-[52px] lg:leading-[60px]"
+            : "text-[28px] leading-[34px] tracking-[-0.015em] lg:text-[40px] lg:leading-[48px]",
+        )}
+      >
+        {title}
+      </Tag>
+      {lead ? (
+        <p className="mt-4 max-w-[680px] text-base leading-[26px] text-pretty text-text-secondary lg:text-[17px] lg:leading-7">
+          {lead}
+        </p>
+      ) : null}
+    </div>
+  );
+}

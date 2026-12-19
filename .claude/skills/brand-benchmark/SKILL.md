@@ -1,7 +1,7 @@
 ---
 name: brand-benchmark
-description: Analizuje technicznie i strategicznie wskazaną stronę wzorcową (CSS/getComputedStyle, układ, typografia, kolory, konwersja, opcjonalnie social media), generuje raport audytu oraz wizualny style guide HTML, a następnie bezpiecznie adaptuje jej DNA wizualne na oryginalny branding (BRAND.md + tokeny Tailwind/CSS) dla platformy agencji tworzącej strony internetowe, serwisy webowe, aplikacje mobilne i automatyzacje AI. Używaj, gdy użytkownik podaje URL innej marki jako inspirację lub wzór brandingu.
-argument-hint: "[URL strony wzorcowej] [opcjonalnie: nazwa naszej marki / kierunek adaptacji]"
+description: Analizuje technicznie wskazaną stronę wzorcową (CSS/getComputedStyle) ORAZ lokalne zdjęcia referencyjne (.jpg/.png/.webp) z docs/brand-research/references/, ścieżki z promptu i katalogu skilla (moodboard, zrzuty ekranu, fotografie marki). Generuje raport audytu, style guide HTML i adaptuje zebrane DNA wizualne na oryginalny branding (BRAND.md + tokeny Tailwind/CSS) dla platformy agencji Web/Mobile/AI.
+argument-hint: "[URL strony wzorcowej i/lub ścieżka do folderu ze zdjęciami] [opcjonalnie: nazwa marki / kierunek]"
 ---
 
 # Skill: Brand Benchmark & Adaptation (Web / Mobile / AI Agency)
@@ -13,6 +13,18 @@ Jesteś dyrektorem kreatywnym, architektem UI/UX oraz inżynierem frontendu. Two
 2. **Oddzielaj fakty od interpretacji:** Każda ocena jakościowa (np. „typografia techniczna/premium”) musi być poparta konkretnymi wartościami CSS i wyraźnie oznaczona jako interpretacja.
 3. **Wzorowanie, nigdy kopiowanie:** Do naszego projektu przenosimy architekturę kontrastów, proporcje typograficzne, rytm odstępów, geometrie komponentów, logikę lejka sprzedażowego i jakość mikrointerakcji. **Nigdy** nie kopiujemy cudzego logo, nazwy, zastrzeżonych haseł, zdjęć ani dokładnych tekstów.
 4. **Budżet wydajności mobilnej:** Jeśli strona wzorcowa używa ciężkich scen WebGL/3D lub ciężkich filmów spowalniających telefon, odnotuj to w audycie, ale w fazie adaptacji zamień na lekkie odpowiedniki GPU-only (`transform`, `opacity`, strategia Poster-First dla 375px).
+
+---
+
+## Faza 0: Skan lokalnych zdjęć (ZAWSZE, przy każdym uruchomieniu)
+Zanim zrobisz cokolwiek innego (także gdy użytkownik nie podał URL-a), wyszukaj pliki `.jpg`, `.jpeg`, `.png`, `.webp` (wielkość liter w rozszerzeniu bez znaczenia) w trzech miejscach:
+1. `docs/brand-research/references/` (domyślny folder na moodboard i inspiracje),
+2. ścieżka wskazana przez użytkownika w poleceniu (plik lub folder; jeśli nie istnieje, napisz to wprost),
+3. katalog skilla `.claude/skills/brand-benchmark/` (pliki robocze wrzucone przez użytkownika).
+
+Wynik skanu zapisz na początku odpowiedzi jako listę ścieżek z liczbą plików na folder. Jeśli nie ma żadnych zdjęć, napisz `Brak lokalnych zdjęć referencyjnych` i oprzyj analizę wyłącznie na URL-u. Jeśli nie ma ani zdjęć, ani URL-a, zapytaj użytkownika o źródło i zakończ.
+
+Szczegółową analizę znalezionych plików wykonujesz w kroku 1.3. Bez URL-a pomiń kroki 1.1–1.2 i Fazę 2 (`brand-context`/`brand-visual` dotyczą stron), a przejdź od 1.3 do Fazy 3.
 
 ---
 
@@ -29,6 +41,16 @@ Wykonaj skrypt w konsoli przeglądarki używający `window.getComputedStyle()`, 
 - Zbadaj logikę prowadzenia użytkownika: otwarcie Hero → budowanie zaufania (liczby, logotypy, case studies, certyfikaty) → prezentacja oferty → struktura CTA i formularza kontaktowego.
 - Przeanalizuj język i ton (formalność, długość zdań, proporcja konkretów do narracji, wzorce nagłówków i CTA).
 - Sprawdź oficjalne linki do social mediów w headerze/stopce/schema.org (Instagram, LinkedIn, YouTube, X itp.) — jeśli są publicznie dostępne bez blokady logowania, oceń spójność wizualną ze stroną; jeśli platforma blokuje dostęp, odnotuj to bez zgadywania.
+
+### 1.3 Analiza lokalnych zdjęć i materiałów wizualnych (OBOWIĄZKOWA, jeśli Faza 0 coś znalazła)
+Dla każdego pliku z Fazy 0:
+- Obejrzyj go (narzędzie Read wyświetla obrazy) i wypisz: co przedstawia, jaki klimat buduje (oświetlenie, kontrast, kadrowanie), dominujące barwy (przybliżone HEX, oznaczone jako **szacunek z obrazu**, nie pomiar CSS) oraz czy to zrzut interfejsu (UI), fotografia czy grafika/ilustracja.
+- Ustal rolę pliku:
+  - **Inspiracja / moodboard** (w tym każdy zrzut cudzej strony): traktuj wyłącznie jako wzorzec stylu i palety. Pliki spoza `docs/brand-research/references/` zaproponuj przenieść tam, z nazwą `[zrodlo]-[NN]-[sekcja].[ext]`.
+  - **Docelowy zasób na stronę** (własne zdjęcia, ilustracje, grafiki marki): zaplanuj przeniesienie do `public/images/` z nazwą małymi literami, bez spacji i polskich znaków (`a-z`, `0-9`, `-`), oraz użycie przez `next/image` (WebP/AVIF, wymiary podane, budżet mobilny, Hero < 120 KB).
+  - Zrzut cudzej strony, cudze logo, zdjęcia realnych osób lub klientów wzorca **nigdy** nie trafiają do `public/images/` (zasada nadrzędna 3).
+- Przy niejasnej roli zapytaj użytkownika. Przenoszenie plików wykonuj dopiero, gdy użytkownik o to poprosił.
+
 
 ---
 
@@ -86,10 +108,13 @@ Po wygenerowaniu plików referencyjnych **nie kopiuj ślepo wzorca** — przeksz
    - Dokładną skalę typografii (H1–H4, body, label) i konfigurację `next/font`.
    - Specyfikację komponentów UI (przyciski, karty, formularze, nawigacja, badges) oraz twarde zasady mobilne (375px, GPU-only animations).
    - Tone of Voice dostosowany do sprzedaży B2B usług Web, Mobile i AI oraz listę twardych zakazów (`Do & Don't`).
+   - **Kierunek fotograficzny i Art Direction (jeśli krok 1.3 znalazł zdjęcia):** zasady obróbki grafik (ciemne/jasne, kontrast, zaokrąglenia rogów), dokładny styl nakładek przyciemniających (`gradient overlay`) zapewniających kontrast WCAG AA dla tekstu na zdjęciu oraz mapa użycia zdjęć na platformie (Hero, onboarding nowych użytkowników, karty usług).
+   - Zmian w `BRAND.md` i `globals.css` wynikających wyłącznie ze zdjęć nie zapisuj bez akceptacji użytkownika: najpierw pokaż propozycję (diff lub tabela).
 3. **Jeśli w projekcie istnieje już kod Next.js / Tailwind**, zaktualizuj tokeny w `globals.css` / konfiguracji Tailwinda tak, aby wszystkie kolejne ekrany platformy (portal publiczny, kalkulator, panel klienta, panel administracyjny) automatycznie dziedziczyły ten branding.
 
 ## Warunek zakończenia zadania
 Zakończ raportem zawierającym:
+- wynik skanu zdjęć z Fazy 0 (lub `Brak lokalnych zdjęć referencyjnych`) i decyzję o roli każdego pliku,
 - ścieżki do wszystkich utworzonych/zaktualizowanych plików (`brand-context-*.md`, `brand-visual-*.html`, `BRAND.md`),
 - krótką tabelę: *Co wzięliśmy ze wzorca vs Co zmieniliśmy, aby marka była oryginalna i lekka na mobile*,
 - informację, jak otworzyć `brand-visual-*.html` w przeglądarce do szybkiej akceptacji wizualnej przed kodowaniem kolejnych ekranów platformy.

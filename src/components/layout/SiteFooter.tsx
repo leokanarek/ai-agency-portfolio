@@ -42,11 +42,11 @@ export function SiteFooter({ footer, nav, siteName }: SiteFooterProps) {
         <nav aria-label={footer.navTitle} className="lg:col-span-2">
           <h2 className={titleClass}>{footer.navTitle}</h2>
           <ul className="mt-2">
-            {nav.links.map((link) => (
+            {[{ href: nav.offer.allHref, label: nav.offer.label }, ...nav.links].map((link) => (
               <li key={link.href}>
-                <a href={`/${link.href}`} className={linkClass}>
+                <Link href={link.href} prefetch={"planned" in link && link.planned ? false : undefined} className={linkClass}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

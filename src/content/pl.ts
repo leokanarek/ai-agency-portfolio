@@ -19,13 +19,63 @@ export const pl: Dictionary = {
   nav: {
     homeLabel: "Nexora Studio, strona główna",
     primaryLabel: "Główna nawigacja",
+    offer: {
+      label: "Oferta",
+      menuTitle: "Co budujemy",
+      soonBadge: "Dostępne wkrótce",
+      items: [
+        {
+          href: "/oferta#web",
+          title: "Strony sprzedażowe",
+          description: "Szybkie serwisy na Next.js, które zamieniają ruch w zapytania",
+          icon: "globe",
+        },
+        {
+          href: "/oferta#web",
+          title: "Platformy z panelem klienta",
+          description: "Portale, systemy zamówień i panele administracyjne",
+          icon: "dashboard",
+        },
+        {
+          href: "/oferta#mobile",
+          title: "Aplikacje mobilne i PWA",
+          description: "iOS, Android i aplikacje webowe działające jak natywne",
+          icon: "smartphone",
+        },
+        {
+          href: "/oferta#ai",
+          title: "Automatyzacja procesów",
+          description: "Leady, CRM, poczta i formularze połączone w jeden przepływ",
+          icon: "workflow",
+        },
+        {
+          href: "/oferta#ai",
+          title: "Asystenci AI w Twoich systemach",
+          description: "Agent, który kwalifikuje zapytania i przygotowuje odpowiedzi",
+          icon: "bot",
+          soon: true,
+        },
+        {
+          href: "/sklep",
+          title: "Warsztaty dla zespołów",
+          description: "Praktyczne wdrożenie automatyzacji w codziennej pracy",
+          icon: "graduation",
+          soon: true,
+          planned: true,
+        },
+      ],
+      allLabel: "Zobacz całą ofertę",
+      allHref: "/oferta",
+    },
     links: [
-      { href: "#uslugi", label: "Usługi" },
-      { href: "#realizacje", label: "Realizacje" },
-      { href: "#proces", label: "Proces" },
-      { href: "#wycena", label: "Wycena" },
+      { href: "/sklep", label: "Szkolenia", planned: true },
+      { href: "/o-nas#zespol", label: "Zespół", planned: true },
+      { href: "/blog", label: "Blog", planned: true },
+      { href: "/#realizacje", label: "Case Study" },
+      { href: "/#wycena", label: "Kontakt" },
     ],
     cta: "Wyceń projekt",
+    ctaHref: "/#wycena",
     menuOpen: "Otwórz menu",
     menuClose: "Zamknij menu",
     mobileMenuLabel: "Menu",
@@ -308,6 +358,49 @@ export const pl: Dictionary = {
       multilingual: "Wielojęzyczność",
       adminPanel: "Panel administracyjny",
     },
+  },
+  cookies: {
+    triggerLabel: "Ustawienia plików cookie",
+    title: "Pliki cookie",
+    text: "Ta strona korzysta wyłącznie z technicznie niezbędnych plików cookie. Nie używamy narzędzi analitycznych ani reklamowych.",
+    draftNote: "[DO UZUPEŁNIENIA] Zaktualizuj po dodaniu analityki lub zewnętrznych skryptów.",
+    privacyLabel: "Polityka prywatności",
+    closeLabel: "Zamknij",
+  },
+  offerPage: {
+    metaTitle: "Oferta",
+    metaDescription:
+      "Serwisy i platformy internetowe, aplikacje mobilne oraz automatyzacje z agentami AI. Zobacz, w czym pomagamy firmom z sektora MŚP.",
+    badge: "Oferta",
+    title: "Co możemy dla Ciebie zbudować",
+    lead: "Zaczynamy od procesu, który chcesz usprawnić, a dopiero potem dobieramy technologię. Strona, aplikacja albo automatyzacja: każda ma mierzalny cel.",
+    moreLabel: "Dowiedz się więcej",
+    cards: [
+      {
+        id: "web",
+        title: "Serwisy i platformy internetowe",
+        description:
+          "Strony sprzedażowe, portale z panelem klienta i dedykowane systemy zamówień. Szybkie, przygotowane pod SEO i łatwe do rozwijania razem z firmą.",
+        href: "/#uslugi",
+        illustrationLabel: "Ilustracja: okno przeglądarki z układem strony i wykresem konwersji",
+      },
+      {
+        id: "mobile",
+        title: "Aplikacje mobilne i PWA",
+        description:
+          "Aplikacje na iOS i Android oraz aplikacje webowe, które działają jak natywne. Dla klientów, dla zespołów w terenie i wszędzie tam, gdzie liczy się szybkość.",
+        href: "/#uslugi",
+        illustrationLabel: "Ilustracja: telefon z listą zadań i powiadomieniem",
+      },
+      {
+        id: "ai",
+        title: "Automatyzacja i agenci AI",
+        description:
+          "Automatyczna obsługa leadów, połączenie CRM, poczty i formularzy oraz asystenci AI. Mówimy wprost, kiedy wystarczy automatyzacja regułowa, a kiedy potrzebny jest agent.",
+        href: "/#uslugi",
+        illustrationLabel: "Ilustracja: schemat przepływu z węzłem agenta AI łączącym formularz, CRM i pocztę",
+      },
+    ],
   },
   footer: {
     tagline: "Strony, aplikacje mobilne i automatyzacje AI dla firm, które liczą efekty.",
