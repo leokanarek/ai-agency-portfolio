@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import type { Dictionary } from "@/content/types";
 import { Badge } from "@/components/ui/Badge";
-import { SectionHeading } from "@/components/ui/Section";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 type DualBlockProps = { dual: Dictionary["services"]["dual"] };
 
@@ -30,7 +30,9 @@ export function DualBlock({ dual }: DualBlockProps) {
 
   return (
     <div className="mt-16 lg:mt-24">
-      <SectionHeading eyebrow={dual.eyebrow} title={dual.title} as="h3" />
+      <div data-reveal="">
+        <SectionHeader as="h3" badge={dual.badge} title={dual.title} lead={dual.lead} />
+      </div>
       <div
         data-reveal=""
         className="mt-8 grid overflow-hidden rounded-[20px] border border-border bg-surface lg:grid-cols-[1fr_auto_1fr]"

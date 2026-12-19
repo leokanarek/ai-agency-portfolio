@@ -117,6 +117,49 @@ export type AboutPage = {
   };
 };
 
+/** Visual variant of the static package mockup on /sklep. */
+export type ShopMockup = "workshop" | "course" | "kit";
+
+export type ShopProduct = {
+  id: string;
+  mockup: ShopMockup;
+  badge: string;
+  title: string;
+  description: string;
+  points: string[];
+  meta: { label: string; value: string }[];
+  mockupLabel: string;
+  href: string;
+  soon?: boolean;
+};
+
+export type ShopPage = {
+  metaTitle: string;
+  metaDescription: string;
+  badge: string;
+  title: string;
+  lead: string;
+  draftNote: string;
+  soonBadge: string;
+  includesLabel: string;
+  cta: string;
+  products: ShopProduct[];
+};
+
+export type CaseStudiesPage = {
+  metaTitle: string;
+  metaDescription: string;
+  badge: string;
+  title: string;
+  lead: string;
+  draftNote: string;
+  domainLabel: string;
+  cta: string;
+  /** `caseId` points at an entry in `cases.items` (single source for details and Before/After). */
+  items: { caseId: string; domain: string; summary: string }[];
+  nextCard: { badge: string; title: string; text: string; cta: string; href: string };
+};
+
 export type CaseMetric = { label: string; before: string; after: string };
 
 export type CaseStudy = {
@@ -259,6 +302,8 @@ export type Dictionary = {
       items: OfferMenuItem[];
       allLabel: string;
       allHref: string;
+      /** Secondary links under the mega-menu grid (e.g. case studies, shop). */
+      moreLinks: NavLink[];
     };
     links: NavLink[];
     cta: string;
@@ -296,8 +341,8 @@ export type Dictionary = {
     };
   };
   diagnosis: {
-    eyebrow: string;
-    title: HeadingPair;
+    badge: string;
+    title: string;
     lead: string;
     draftNote: string;
     groupLabel: string;
@@ -319,8 +364,8 @@ export type Dictionary = {
     };
   };
   services: {
-    eyebrow: string;
-    title: HeadingPair;
+    badge: string;
+    title: string;
     lead: string;
     outcomesLabel: string;
     makesSenseLabel: string;
@@ -334,15 +379,17 @@ export type Dictionary = {
       stack: string[];
     }[];
     aiTypes: {
-      eyebrow: string;
-      title: HeadingPair;
+      badge: string;
+      title: string;
+      lead: string;
       whenLabel: string;
       whenNotLabel: string;
       items: { id: string; name: string; badge: string; description: string; when: string; whenNot: string }[];
     };
     dual: {
-      eyebrow: string;
-      title: HeadingPair;
+      badge: string;
+      title: string;
+      lead: string;
       connector: string;
       columns: { id: "business" | "technology"; badge: string; title: string; points: string[] }[];
     };
@@ -373,6 +420,8 @@ export type Dictionary = {
     moreLabel: string;
     cards: { id: OfferPillarId; title: string; description: string; href: string; illustrationLabel: string }[];
   };
+  shopPage: ShopPage;
+  caseStudiesPage: CaseStudiesPage;
   aboutPage: AboutPage;
   footer: {
     tagline: string;

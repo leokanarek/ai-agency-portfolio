@@ -3,7 +3,8 @@ import type { Dictionary } from "@/content/types";
 import type { Pillar } from "@/lib/diagnosis";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/Badge";
-import { Section, SectionHeading } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DualBlock } from "./DualBlock";
 
 const ICONS: Record<Pillar, LucideIcon> = { web: Globe, mobile: Smartphone, ai: Workflow };
@@ -17,7 +18,9 @@ export function Services({ services }: ServicesProps) {
 
   return (
     <Section id="uslugi" labelledBy="uslugi-title" className="border-t border-border">
-      <SectionHeading id="uslugi-title" eyebrow={services.eyebrow} title={services.title} lead={services.lead} />
+      <div data-reveal="">
+        <SectionHeader id="uslugi-title" badge={services.badge} title={services.title} lead={services.lead} />
+      </div>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
         {services.pillars.map((pillar) => {
@@ -78,7 +81,9 @@ export function Services({ services }: ServicesProps) {
       </ul>
 
       <div className="mt-16 lg:mt-24">
-        <SectionHeading eyebrow={aiTypes.eyebrow} title={aiTypes.title} as="h3" />
+        <div data-reveal="">
+          <SectionHeader as="h3" badge={aiTypes.badge} title={aiTypes.title} lead={aiTypes.lead} />
+        </div>
         <ul className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-6">
           {aiTypes.items.map((item) => (
             <li key={item.id} data-reveal="" className="flex flex-col rounded-2xl border border-border bg-surface p-6">

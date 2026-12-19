@@ -56,22 +56,25 @@ export const pl: Dictionary = {
           soon: true,
         },
         {
-          href: "/sklep",
+          href: "/sklep#warsztat-automatyzacje",
           title: "Warsztaty dla zespołów",
           description: "Praktyczne wdrożenie automatyzacji w codziennej pracy",
           icon: "graduation",
           soon: true,
-          planned: true,
         },
       ],
       allLabel: "Zobacz całą ofertę",
       allHref: "/oferta",
+      moreLinks: [
+        { href: "/nasze-wdrozenia", label: "Nasze wdrożenia" },
+        { href: "/sklep", label: "Szkolenia i pakiety" },
+      ],
     },
     links: [
-      { href: "/sklep", label: "Szkolenia", planned: true },
+      { href: "/sklep", label: "Szkolenia" },
       { href: "/o-nas#zespol", label: "Zespół" },
       { href: "/blog", label: "Blog", planned: true },
-      { href: "/#realizacje", label: "Case Study" },
+      { href: "/nasze-wdrozenia", label: "Case Study" },
       { href: "/#wycena", label: "Kontakt" },
     ],
     cta: "Wyceń projekt",
@@ -120,12 +123,9 @@ export const pl: Dictionary = {
     },
   },
   diagnosis: {
-    eyebrow: "Szybka diagnoza",
-    title: {
-      strong: "Zaznacz, co brzmi znajomo.",
-      muted: "Pokażemy, od czego zacząć.",
-    },
-    lead: "Wybierz sytuacje, które dotyczą Twojej firmy. Na tej podstawie podpowiemy kierunek i wstępnie uzupełnimy kalkulator wyceny.",
+    badge: "Szybka diagnoza",
+    title: "Zaznacz, co brzmi znajomo",
+    lead: "Wybierz sytuacje, które dotyczą Twojej firmy. Pokażemy, od czego zacząć, i wstępnie uzupełnimy kalkulator wyceny.",
     draftNote: "[DO UZUPEŁNIENIA] Przykładowe sytuacje, do weryfikacji z realnymi rozmowami z klientami.",
     groupLabel: "Sytuacje do wyboru",
     solutionLabel: "Co z tym robimy",
@@ -203,12 +203,9 @@ export const pl: Dictionary = {
     },
   },
   services: {
-    eyebrow: "Usługi",
-    title: {
-      strong: "Trzy obszary, jeden zespół.",
-      muted: "Wybieramy narzędzie do problemu, a nie odwrotnie.",
-    },
-    lead: "Łączymy stronę, aplikację i automatyzację tam, gdzie to się opłaca. Tam, gdzie wystarczy jedno z nich, mówimy to wprost.",
+    badge: "Usługi",
+    title: "Trzy obszary, jeden zespół",
+    lead: "Dobieramy narzędzie do problemu, a nie odwrotnie. Łączymy stronę, aplikację i automatyzację tam, gdzie to się opłaca, a gdy wystarczy jedno z nich, mówimy to wprost.",
     outcomesLabel: "Co zyskujesz",
     makesSenseLabel: "Ma sens, gdy",
     stackLabel: "Technologie",
@@ -254,11 +251,9 @@ export const pl: Dictionary = {
       },
     ],
     aiTypes: {
-      eyebrow: "Automatyzacja, agent czy integracja",
-      title: {
-        strong: "Nie każdy proces potrzebuje AI.",
-        muted: "Tak rozróżniamy trzy typy rozwiązań.",
-      },
+      badge: "Automatyzacja, agent czy integracja",
+      title: "Nie każdy proces potrzebuje AI",
+      lead: "Tak rozróżniamy trzy typy rozwiązań i tak decydujemy, które z nich ma sens w Twoim procesie.",
       whenLabel: "Kiedy ma sens",
       whenNotLabel: "Kiedy nie",
       items: [
@@ -289,11 +284,9 @@ export const pl: Dictionary = {
       ],
     },
     dual: {
-      eyebrow: "Biznes + Technologia",
-      title: {
-        strong: "Dwie perspektywy przy każdym projekcie.",
-        muted: "Liczymy zwrot, zanim napiszemy kod.",
-      },
+      badge: "Biznes + Technologia",
+      title: "Dwie perspektywy przy każdym projekcie",
+      lead: "Liczymy zwrot, zanim napiszemy kod.",
       connector: "łączymy",
       columns: [
         {
@@ -692,6 +685,123 @@ export const pl: Dictionary = {
         illustrationLabel: "Ilustracja: schemat przepływu z węzłem agenta AI łączącym formularz, CRM i pocztę",
       },
     ],
+  },
+  shopPage: {
+    metaTitle: "Szkolenia i pakiety",
+    metaDescription:
+      "Warsztaty, kurs online i pakiety wdrożeniowe z automatyzacji i AI dla zespołów firm MŚP. Program, format i cena każdego pakietu w jednym miejscu.",
+    badge: "Szkolenia i pakiety",
+    title: "Naucz zespół automatyzacji, zanim zamówisz wdrożenie",
+    lead: "Krótkie, praktyczne formaty dla firm, które chcą same zacząć od automatyzacji i AI. Każdy kończy się działającym przepływem, a nie prezentacją.",
+    draftNote: "[DO UZUPEŁNIENIA] Programy, terminy i ceny przykładowe. Do czasu uruchomienia sklepu przycisk prowadzi do formularza kontaktowego.",
+    soonBadge: "Dostępne wkrótce",
+    includesLabel: "W pakiecie",
+    cta: "Sprawdź ofertę",
+    products: [
+      {
+        id: "warsztat-automatyzacje",
+        mockup: "workshop",
+        badge: "Warsztat na żywo",
+        title: "Automatyzacja obsługi leadów w jeden dzień",
+        description:
+          "Cały zespół sprzedaży przy jednym stole. Mapujemy drogę zapytania od formularza do CRM i na miejscu budujemy pierwszy działający przepływ na Waszych narzędziach.",
+        points: [
+          "Mapa obecnego procesu obsługi zapytań i miejsc, w których ginie czas",
+          "Pierwszy przepływ: formularz → CRM → powiadomienie, uruchomiony na warsztacie",
+          "Lista kolejnych automatyzacji z szacunkiem oszczędności godzin",
+          "30 dni wsparcia mailowego po warsztacie",
+        ],
+        meta: [
+          { label: "Format", value: "Stacjonarnie lub online" },
+          { label: "Czas", value: "[1 dzień, 6 h]" },
+          { label: "Cena", value: "[DO UZUPEŁNIENIA] zł netto" },
+        ],
+        mockupLabel: "Makieta pakietu warsztatowego: agenda dnia i schemat przepływu leadów",
+        href: "/#wycena",
+        soon: true,
+      },
+      {
+        id: "kurs-ai-zespol",
+        mockup: "course",
+        badge: "Kurs online",
+        title: "AI w codziennej pracy zespołu",
+        description:
+          "Kurs wideo dla osób, które piszą maile, oferty i raporty. Uczy pracy z asystentem AI na realnych zadaniach firmy, z zasadami bezpieczeństwa danych od pierwszej lekcji.",
+        points: [
+          "[XX] lekcji wideo po 10–15 minut z zadaniami do wykonania",
+          "Gotowe instrukcje dla asystenta AI do ofert, maili i podsumowań",
+          "Zasady pracy z danymi klientów i dokumentami firmowymi",
+          "Certyfikat ukończenia dla każdego uczestnika",
+        ],
+        meta: [
+          { label: "Format", value: "Online, we własnym tempie" },
+          { label: "Dostęp", value: "[12 miesięcy]" },
+          { label: "Cena", value: "[DO UZUPEŁNIENIA] zł netto / osoba" },
+        ],
+        mockupLabel: "Makieta kursu online: odtwarzacz wideo i lista lekcji",
+        href: "/#wycena",
+        soon: true,
+      },
+      {
+        id: "pakiet-n8n",
+        mockup: "kit",
+        badge: "Pakiet wdrożeniowy",
+        title: "Start z n8n: gotowe przepływy i konfiguracja",
+        description:
+          "Dla firm, które chcą mieć automatyzacje u siebie. Konfigurujemy n8n na Twoim serwerze, dostarczamy zestaw sprawdzonych przepływów i uczymy jedną osobę, jak je rozwijać.",
+        points: [
+          "Instalacja i zabezpieczenie n8n na Twojej infrastrukturze",
+          "[XX] gotowych przepływów: leady, faktury, powiadomienia, raporty",
+          "Dokumentacja każdego przepływu w języku polskim",
+          "2 godziny konsultacji dla osoby, która będzie utrzymywać system",
+        ],
+        meta: [
+          { label: "Format", value: "Wdrożenie zdalne" },
+          { label: "Czas", value: "[5 dni roboczych]" },
+          { label: "Cena", value: "[DO UZUPEŁNIENIA] zł netto" },
+        ],
+        mockupLabel: "Makieta pakietu wdrożeniowego: zestaw połączonych węzłów automatyzacji",
+        href: "/#wycena",
+      },
+    ],
+  },
+  caseStudiesPage: {
+    metaTitle: "Nasze wdrożenia",
+    metaDescription:
+      "Przykładowe wdrożenia Nexora Studio: platforma zamówień B2B, aplikacja dla serwisantów i agent AI do kwalifikacji leadów. Problem, architektura i mierzalny wynik.",
+    badge: "Case Study",
+    title: "Nasze wdrożenia",
+    lead: "Każde wdrożenie opisujemy tak samo: problem klienta, zastosowana architektura i liczba, która się zmieniła. Otwórz case study, żeby porównać proces przed i po.",
+    draftNote: "[DO UZUPEŁNIENIA] Klienci, domeny i liczby przykładowe, do podmiany na realne wdrożenia.",
+    domainLabel: "Domena projektu",
+    cta: "Zobacz Case Study",
+    items: [
+      {
+        caseId: "b2b-orders",
+        domain: "[hurtownia-klienta].pl",
+        summary:
+          "Panel zamówień z cennikami z ERP i płatnościami online. Klienci składają zamówienia sami, a handlowcy przestali przepisywać maile.",
+      },
+      {
+        caseId: "field-service",
+        domain: "[serwis-klienta].pl",
+        summary:
+          "Aplikacja PWA działająca offline. Protokół z podpisem i zdjęciami zamykany u klienta, faktura wychodzi tego samego dnia.",
+      },
+      {
+        caseId: "lead-agent",
+        domain: "[szkolenia-klienta].pl",
+        summary:
+          "Agent na Claude API klasyfikuje zapytania i przygotowuje odpowiedź do akceptacji. Każdy lead trafia do CRM w kilka minut.",
+      },
+    ],
+    nextCard: {
+      badge: "Twój projekt",
+      title: "Tu może być Twoje wdrożenie",
+      text: "Opisz proces, który zabiera Twojemu zespołowi najwięcej czasu. W kalkulatorze zobaczysz orientacyjny budżet i termin.",
+      cta: "Wyceń projekt",
+      href: "/#wycena",
+    },
   },
   aboutPage: {
     metaTitle: "O nas",

@@ -58,14 +58,20 @@ export function OfferList({ offer, columns = 2, onNavigate, className }: OfferLi
           );
         })}
       </ul>
-      <Link
-        href={offer.allHref}
-        onClick={onNavigate}
-        className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-xl px-3 text-sm font-semibold text-text-primary transition-colors duration-150 hover:text-accent-hover"
-      >
-        {offer.allLabel}
-        <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
-      </Link>
+      <ul className="mt-1 flex flex-wrap gap-x-2 border-t border-border pt-1">
+        {[{ href: offer.allHref, label: offer.allLabel }, ...offer.moreLinks].map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              className="inline-flex min-h-11 items-center gap-1 rounded-xl px-3 text-sm font-semibold text-text-primary transition-colors duration-150 hover:text-accent-hover"
+            >
+              {link.label}
+              <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

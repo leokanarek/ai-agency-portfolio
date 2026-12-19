@@ -143,7 +143,7 @@ function FlowArrow() {
 
 type CaseDetailsProps = { item: CaseStudy; cases: CasesSection; sampleData: string; onClose: () => void };
 
-function CaseDetails({ item, cases, sampleData, onClose }: CaseDetailsProps) {
+export function CaseDetails({ item, cases, sampleData, onClose }: CaseDetailsProps) {
   const { modal } = cases;
   return (
     <div className="glow-card rounded-[20px] p-5 sm:p-8">
