@@ -26,6 +26,96 @@ export type OfferMenuItem = {
 
 export type OfferPillarId = "web" | "mobile" | "ai";
 
+/** Icon keys for the /o-nas specialization bento; mapped to Lucide icons in the component. */
+export type SpecializationIcon = "layout" | "smartphone" | "workflow" | "bot" | "plug" | "shield";
+
+export type AboutStat = { value: string; label: string };
+
+export type TeamMember = {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  /** Path to a real portrait (rendered in B&W). Until provided, a neutral placeholder is shown. */
+  photo?: string;
+  photoAlt: string;
+};
+
+export type ExperienceCase = {
+  id: string;
+  pillar: OfferPillarId;
+  client: string;
+  title: string;
+  points: string[];
+  mockupLabel: string;
+};
+
+export type AboutPage = {
+  metaTitle: string;
+  metaDescription: string;
+  hero: {
+    badge: string;
+    title: string;
+    lead: string;
+    cta: string;
+    ctaHref: string;
+    statsLabel: string;
+    stats: AboutStat[];
+    backgroundNote: string;
+    press: {
+      label: string;
+      outlet: string;
+      headline: string;
+      excerpt: string;
+      date: string;
+      annotation: string;
+    };
+  };
+  specializations: {
+    badge: string;
+    title: string;
+    lead: string;
+    items: { id: string; icon: SpecializationIcon; title: string; description: string }[];
+  };
+  team: {
+    badge: string;
+    title: string;
+    lead: string;
+    listLabel: string;
+    draftNote: string;
+    members: TeamMember[];
+  };
+  experience: {
+    badge: string;
+    title: string;
+    lead: string;
+    logosLabel: string;
+    logoPlaceholder: string;
+    logoCount: number;
+    counterSeparator: string;
+    cases: ExperienceCase[];
+  };
+  education: {
+    badge: string;
+    title: string;
+    lead: string;
+    photoNote: string;
+    photoAlt: string;
+    statsLabel: string;
+    stats: AboutStat[];
+    socialLabel: string;
+    social: { id: string; label: string; handle: string; href?: string }[];
+  };
+  company: {
+    badge: string;
+    title: string;
+    lead: string;
+    items: { id: string; label: string; value: string; href?: string }[];
+    cta: string;
+    ctaHref: string;
+  };
+};
+
 export type Dictionary = {
   meta: {
     siteName: string;
@@ -171,6 +261,7 @@ export type Dictionary = {
     moreLabel: string;
     cards: { id: OfferPillarId; title: string; description: string; href: string; illustrationLabel: string }[];
   };
+  aboutPage: AboutPage;
   footer: {
     tagline: string;
     nameNote: string;
