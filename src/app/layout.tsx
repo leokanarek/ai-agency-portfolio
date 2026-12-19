@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pl" className={`${jakarta.variable} ${caveat.variable} antialiased`}>
+    <html lang="pl" data-scroll-behavior="smooth" className={`${jakarta.variable} ${caveat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

@@ -26,14 +26,15 @@ export function Services({ services }: ServicesProps) {
             <li
               key={pillar.id}
               data-reveal=""
+              data-emphasis={pillar.id === "ai" ? "strong" : undefined}
               className={cn(
-                "flex flex-col rounded-2xl border border-border bg-surface p-6 lg:p-8",
-                pillar.id === "ai" && "bg-highlight sm:col-span-2 lg:col-span-1",
+                "glow-card flex flex-col rounded-2xl p-6 lg:p-8",
+                pillar.id === "ai" && "sm:col-span-2 lg:col-span-1",
               )}
             >
               <span
                 aria-hidden="true"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-3 text-text-primary"
+                className="glass-icon text-text-primary"
               >
                 <Icon size={20} strokeWidth={1.75} />
               </span>

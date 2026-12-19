@@ -7,12 +7,15 @@ type Size = "md" | "sm";
 
 const base =
   "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold tracking-[-0.01em] " +
-  "transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-out)] active:scale-[0.98] " +
+  "transition-[background-color,color,transform,translate,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98] " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:active:scale-100";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent-gradient text-on-accent shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),0_8px_24px_-8px_rgba(168,85,247,0.55)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28),0_10px_28px_-8px_rgba(192,38,211,0.6)]",
+    // Gradient + two-layer outer glow + translucent outer ring (.cta-ring); hover lifts 1px.
+    "cta-ring bg-accent-gradient text-on-accent " +
+    "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18),0_0_28px_rgba(168,85,247,0.5),0_0_60px_rgba(192,38,211,0.22)] " +
+    "[@media(hover:hover)]:hover:-translate-y-px aria-disabled:hover:translate-y-0 motion-reduce:hover:translate-y-0",
   secondary:
     "bg-white/5 text-text-primary shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgba(255,255,255,0.04)] hover:bg-white/8",
   ghost: "font-medium text-text-muted hover:bg-white/5 hover:text-text-primary",

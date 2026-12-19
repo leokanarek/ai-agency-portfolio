@@ -24,7 +24,7 @@ export function Specializations({ data }: { data: AboutPage["specializations"] }
           return (
             <li key={item.id} className="flex">
               <GlowCard as="article" className="flex w-full flex-col p-6 pb-10 lg:p-8 lg:pb-12">
-                <span className="grid size-11 place-items-center rounded-xl bg-accent-tint text-accent shadow-[inset_0_0_0_1px_var(--glow-border)]">
+                <span className="glass-icon text-accent-hover">
                   <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-lg leading-6 font-semibold tracking-[-0.012em] text-text-primary lg:text-xl lg:leading-7">

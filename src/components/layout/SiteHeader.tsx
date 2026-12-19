@@ -43,7 +43,7 @@ function HomeLink({ nav, siteName, onClick }: { nav: Dictionary["nav"]; siteName
 
 function HeaderCta({ nav, onClick, className }: { nav: Dictionary["nav"]; onClick?: () => void; className?: string }) {
   return (
-    <ButtonLink href={nav.ctaHref} size="sm" onClick={onClick} className={cn("h-10 rounded-[10px] px-4", className)}>
+    <ButtonLink href={nav.ctaHref} size="sm" onClick={onClick} className={cn("h-10 rounded-[10px] px-4 [--cta-radius:10px]", className)}>
       <TypingLabel text={nav.cta} />
     </ButtonLink>
   );

@@ -12,8 +12,8 @@ type GlowCardProps<T extends ElementType> = {
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "className" | "children">;
 
 /**
- * Surface card with a purple radial glow at the bottom edge (DESIGN-SCHEMA.md 1).
- * Glow is a static CSS gradient; hover only animates transform.
+ * Surface card with a layered purple glow from the bottom edge, a glowing frame and a soft shadow
+ * behind it (`.glow-card` in globals.css). Static CSS; hover only animates opacity and transform.
  */
 export function GlowCard<T extends ElementType = "div">({
   as,
@@ -27,12 +27,12 @@ export function GlowCard<T extends ElementType = "div">({
   return (
     <Tag
       className={cn(
-        "relative isolate overflow-hidden rounded-[20px] border bg-surface bg-glow-bottom",
-        emphasis === "strong" ? "border-accent/60" : "border-glow-border",
+        "glow-card rounded-[20px]",
         interactive &&
           "transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)]:hover:-translate-y-0.5",
         className,
       )}
+      data-emphasis={emphasis}
       {...rest}
     >
       {children}
