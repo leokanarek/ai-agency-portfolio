@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
 import { getDictionary } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 import { PackageMockup } from "@/components/shop/PackageMockup";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -10,10 +11,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const { shopPage } = getDictionary("pl");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: shopPage.metaTitle,
   description: shopPage.metaDescription,
-};
+  path: "/sklep",
+});
 
 const labelClass = "font-mono text-[11px] font-medium tracking-[0.08em] text-text-muted uppercase";
 

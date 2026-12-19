@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getDictionary } from "@/content";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Diagnosis } from "@/components/sections/Diagnosis";
@@ -6,6 +7,9 @@ import { Hero } from "@/components/sections/Hero";
 import { Pricing } from "@/components/sections/Pricing";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
+
+// Title, description and OpenGraph come from the root layout defaults.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const dict = getDictionary("pl");

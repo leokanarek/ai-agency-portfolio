@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 import { CaseShowcase } from "@/components/case-studies/CaseShowcase";
 import { Container } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const { caseStudiesPage, cases, common } = getDictionary("pl");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: caseStudiesPage.metaTitle,
   description: caseStudiesPage.metaDescription,
-};
+  path: "/nasze-wdrozenia",
+});
 
 /** /nasze-wdrozenia (DESIGN-SCHEMA.md 3): centered header + 2-column grid of tall case study cards. */
 export default function CaseStudiesPageRoute() {

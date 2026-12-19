@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { getDictionary } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 import { Container, Eyebrow } from "@/components/ui/Section";
 
 const { privacy } = getDictionary("pl");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: privacy.metaTitle,
   description: privacy.metaDescription,
-};
+  path: "/polityka-prywatnosci",
+});
 
 export default function PrivacyPolicyPage() {
   return (

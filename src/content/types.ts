@@ -423,6 +423,22 @@ export type Dictionary = {
   shopPage: ShopPage;
   caseStudiesPage: CaseStudiesPage;
   aboutPage: AboutPage;
+  seo: {
+    /** Fallback base URL; the SITE_URL env variable takes precedence on the server. */
+    siteUrl: string;
+    locale: string;
+    language: string;
+    ogImage: { alt: string; eyebrow: string; title: string; footer: string };
+    organization: {
+      legalName: string;
+      email: string;
+      telephone: string;
+      areaServed: string;
+      priceRange: string;
+      knowsAbout: string[];
+      catalogName: string;
+    };
+  };
   footer: {
     tagline: string;
     nameNote: string;

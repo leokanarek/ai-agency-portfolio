@@ -1000,6 +1000,36 @@ export const pl: Dictionary = {
       ctaHref: "/#wycena",
     },
   },
+  seo: {
+    // [DO UZUPEŁNIENIA] Docelowa domena. Na produkcji nadpisywana zmienną środowiskową SITE_URL.
+    siteUrl: "https://twojadomena.pl",
+    locale: "pl_PL",
+    language: "pl",
+    ogImage: {
+      alt: "Nexora Studio: strony, aplikacje mobilne i automatyzacje AI",
+      eyebrow: "Web · Mobile · Automatyzacje AI",
+      title: "Strony, aplikacje i automatyzacje AI w jednym zespole",
+      footer: "Mierzymy efekt, nie liczbę funkcji",
+    },
+    organization: {
+      // [DO UZUPEŁNIENIA] Pełna nazwa prawna; pola z nawiasami kwadratowymi nie trafiają do JSON-LD.
+      legalName: "[DO UZUPEŁNIENIA: pełna nazwa firmy]",
+      email: "kontakt@twojadomena.pl",
+      telephone: "[+48 ...]",
+      areaServed: "Polska",
+      priceRange: "[DO UZUPEŁNIENIA]",
+      knowsAbout: [
+        "Tworzenie stron internetowych",
+        "Platformy webowe",
+        "Aplikacje mobilne",
+        "Progressive Web Apps",
+        "Automatyzacja procesów biznesowych",
+        "Agenci AI",
+        "Integracje CRM i API",
+      ],
+      catalogName: "Usługi Nexora Studio",
+    },
+  },
   footer: {
     tagline: "Strony, aplikacje mobilne i automatyzacje AI dla firm, które liczą efekty.",
     nameNote: "Nexora Studio to nazwa robocza.",

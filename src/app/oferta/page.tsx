@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getDictionary } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 import { OfferIllustration } from "@/components/illustrations/OfferIllustrations";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { Container } from "@/components/ui/Section";
@@ -9,10 +10,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const { offerPage } = getDictionary("pl");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: offerPage.metaTitle,
   description: offerPage.metaDescription,
-};
+  path: "/oferta",
+});
 
 /** /oferta (DESIGN-SCHEMA.md 3): centered section header + three tall cards with an SVG illustration on top. */
 export default function OfferPage() {
