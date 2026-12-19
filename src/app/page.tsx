@@ -1,7 +1,10 @@
 import { getDictionary } from "@/content";
+import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Diagnosis } from "@/components/sections/Diagnosis";
+import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
-import { CasesPlaceholder, PricingPlaceholder, ProcessPlaceholder } from "@/components/sections/Placeholders";
+import { Pricing } from "@/components/sections/Pricing";
+import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 
 export default function HomePage() {
@@ -12,9 +15,10 @@ export default function HomePage() {
       <Hero hero={dict.hero} sampleData={dict.common.sampleData} />
       <Diagnosis diagnosis={dict.diagnosis} />
       <Services services={dict.services} />
-      <CasesPlaceholder placeholders={dict.placeholders} />
-      <ProcessPlaceholder placeholders={dict.placeholders} />
-      <PricingPlaceholder placeholders={dict.placeholders} pricing={dict.pricing} />
+      <CaseStudies cases={dict.cases} sampleData={dict.common.sampleData} />
+      <Process process={dict.process} />
+      <Pricing pricing={dict.pricing} sampleData={dict.common.sampleData} />
+      <Faq faq={dict.faq} />
     </>
   );
 }

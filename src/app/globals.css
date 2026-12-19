@@ -91,6 +91,11 @@
     outline-offset: 2px;
   }
 
+  /* Lock page scroll behind an open modal (case study details). */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+
   ::selection {
     background-color: var(--accent-tint);
     color: var(--text-primary);

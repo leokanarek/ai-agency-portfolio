@@ -1,4 +1,5 @@
 import type { DiagnosisId, Pillar, ProjectModule, ProjectType } from "@/lib/diagnosis";
+import type { Timeline } from "@/lib/pricing";
 
 export const LOCALES = ["pl", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -116,6 +117,127 @@ export type AboutPage = {
   };
 };
 
+export type CaseMetric = { label: string; before: string; after: string };
+
+export type CaseStudy = {
+  id: string;
+  category: Pillar;
+  client: string;
+  title: string;
+  problem: string;
+  architecture: string;
+  result: string;
+  resultMetric: { value: string; label: string };
+  stack: string[];
+  details: string[];
+  mockupLabel: string;
+  comparison: { metrics: CaseMetric[]; before: string[]; after: string[] };
+};
+
+export type CasesSection = {
+  badge: string;
+  title: string;
+  lead: string;
+  draftNote: string;
+  filterLabel: string;
+  filters: Record<"all" | Pillar, string>;
+  categoryBadges: Record<Pillar, string>;
+  problemLabel: string;
+  architectureLabel: string;
+  resultLabel: string;
+  openLabel: string;
+  modal: {
+    closeLabel: string;
+    detailsLabel: string;
+    stackLabel: string;
+    comparisonTitle: string;
+    comparisonHint: string;
+  };
+  slider: {
+    beforeLabel: string;
+    afterLabel: string;
+    inputLabel: string;
+    /** "{after}" and "{before}" are replaced with percentages. */
+    valueText: string;
+  };
+  items: CaseStudy[];
+};
+
+/** Icon keys for process steps; mapped to Lucide icons in the component. */
+export type ProcessIcon = "search" | "layout" | "code" | "rocket";
+
+export type ProcessSection = {
+  badge: string;
+  title: string;
+  lead: string;
+  afterBrief: {
+    title: string;
+    lead: string;
+    items: { id: string; label: string; title: string; text: string }[];
+  };
+  stepsLabel: string;
+  durationLabel: string;
+  deliverableLabel: string;
+  steps: { id: string; icon: ProcessIcon; title: string; text: string; duration: string; deliverable: string }[];
+};
+
+export type PricingSection = {
+  badge: string;
+  title: string;
+  lead: string;
+  projectTypes: Record<ProjectType, string>;
+  projectTypeHints: Record<ProjectType, string>;
+  modules: Record<ProjectModule, string>;
+  moduleHints: Record<ProjectModule, string>;
+  timelines: Record<Timeline, { label: string; hint: string }>;
+  steps: { label: string; title: string; hint: string }[];
+  /** "{current}" / "{total}". */
+  progressLabel: string;
+  prefilledNote: string;
+  requiredHint: string;
+  back: string;
+  next: string;
+  showResult: string;
+  summary: {
+    title: string;
+    liveLabel: string;
+    emptyHint: string;
+    budgetLabel: string;
+    timeLabel: string;
+    hoursLabel: string;
+    hoursNote: string;
+    /** "{min}" / "{max}". */
+    budgetValue: string;
+    weeksValue: string;
+    hoursValue: string;
+    longTermNote: string;
+    disclaimer: string;
+    typeLabel: string;
+    modulesLabel: string;
+    timelineLabel: string;
+    noModules: string;
+    notSelected: string;
+  };
+  form: {
+    title: string;
+    lead: string;
+    optional: string;
+    name: { label: string; placeholder: string };
+    company: { label: string; placeholder: string };
+    contact: { label: string; placeholder: string; hint: string };
+    message: { label: string; placeholder: string };
+    consentText: string;
+    consentLink: string;
+    honeypotLabel: string;
+    submit: string;
+    sending: string;
+    errors: Record<"name" | "company" | "contact" | "message" | "consent", string>;
+    errorSummary: string;
+    success: { title: string; text: string; again: string };
+    failure: Record<"generic" | "rate_limited" | "network", string>;
+  };
+};
+
 export type Dictionary = {
   meta: {
     siteName: string;
@@ -225,24 +347,14 @@ export type Dictionary = {
       columns: { id: "business" | "technology"; badge: string; title: string; points: string[] }[];
     };
   };
-  placeholders: {
+  cases: CasesSection;
+  process: ProcessSection;
+  pricing: PricingSection;
+  faq: {
     badge: string;
-    cases: { eyebrow: string; title: HeadingPair; text: string };
-    process: { eyebrow: string; title: HeadingPair; text: string };
-    pricing: {
-      eyebrow: string;
-      title: HeadingPair;
-      text: string;
-      handoffTitle: string;
-      handoffEmpty: string;
-      projectTypeLabel: string;
-      modulesLabel: string;
-      noModules: string;
-    };
-  };
-  pricing: {
-    projectTypes: Record<ProjectType, string>;
-    modules: Record<ProjectModule, string>;
+    title: string;
+    lead: string;
+    items: { id: string; question: string; answer: string }[];
   };
   cookies: {
     triggerLabel: string;
